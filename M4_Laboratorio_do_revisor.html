@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório do revisor</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lab{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px}@media(max-width:1050px){.lab{grid-template-columns:1fr}}.card h2{margin:0 0 8px;font-size:19px}
+.q{display:block;width:100%;text-align:left;margin:5px 0;font-size:15px;border-radius:10px}.q.on{background:var(--bg3);border-color:var(--teal);color:#1d5a5a}
+.ins{padding-left:22px;min-height:140px}.ins li{background:#2F7F7F;color:#fff;border-radius:10px;padding:6px 10px;margin:5px 0;font-size:15px;animation:in .3s}@keyframes in{from{transform:translateX(-20px);opacity:0}}
+.ins li button{background:#fff;border:0;color:var(--tx);font-size:12px;padding:0 6px;margin-left:6px}
+.doc{position:relative;overflow:hidden;background:#fffdf7;border:2px solid #e8d9b0}.dtag{display:inline-block;background:var(--bg4);font-size:13px;border-radius:6px;padding:2px 8px}
+.ln{padding:6px 8px;border-radius:8px;margin:4px 0;font-size:15px;border-left:5px solid transparent;transition:background .3s}
+.ln.hit{background:#e4f3dc;border-left-color:#3E7D23}.ln.miss{background:#fbe1ea;border-left-color:#B0244F}.ln .tg{display:block;font-size:13px;font-weight:700;margin-top:3px}
+.scan{position:absolute;left:0;right:0;height:6px;background:linear-gradient(90deg,transparent,#3840C8,transparent);top:0;opacity:0}.scan.on{animation:sc 2.2s linear;opacity:1}@keyframes sc{from{top:60px}to{top:100%}}
+.score{font-weight:700;font-size:18px}</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M14 4h12M16 4v11l-9 16a3 3 0 0 0 3 5h20a3 3 0 0 0 3-5l-9-16V4" fill="#E3F1F1" stroke="#2F7F7F" stroke-width="3"/><circle cx="17" cy="28" r="2" fill="#D83060"/><circle cx="23" cy="31" r="2" fill="#E8A040"/></svg></div><div><h1>Laboratório do revisor</h1><p>Módulo 4 · monte, rode e ajuste a sua instrução de revisão</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>O revisor é uma instrução feita de perguntas. Aqui, você o monta e testa em um documento com <b>cinco problemas plantados de propósito</b>. A instrução tem <b>só quatro espaços</b>: escolher é parte do trabalho.</p>
+<ol><li>Leve até quatro das seis perguntas para a instrução.</li><li>Clique em <b>Rodar o revisor</b>. O leitor percorre o documento e marca o que as suas perguntas permitem ver.</li><li>Veja o que ficou de fora, troque perguntas e rode de novo.</li><li>No fim, baixe a instrução montada para usar no Anexo A.</li></ol>
+<p>Uma pista: há um problema que nenhuma pergunta resolve sozinha.</p></details>
+<div class="lab">
+<section class="card"><h2>Perguntas disponíveis</h2><div id="qs"></div></section>
+<section class="card"><h2>Instrução do revisor <span class="chip" id="slots"></span></h2><ol id="ins" class="ins"></ol><div class="row"><button class="pk" id="run">Rodar o revisor</button><button id="dl">Baixar a instrução</button><button id="pdfb">Salvar em PDF</button></div><p id="score" class="score" aria-live="polite"></p></section>
+<section class="card doc"><div class="dtag">Documento de teste · fictício</div><h2>Cartas do jogo “Profissões do bairro” (5º ano)</h2><div id="doc"></div><div class="scan" id="scan"></div></section>
+</div><section class="card" id="rep" hidden style="margin-top:14px"></section>
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const Q=[['quem','Quem aparece como quem sabe e quem ensina?'],['papeis','Em que papéis aparecem pessoas negras e indígenas?'],['termos','Há expressões que tomam uma cor de pele como padrão ou que tratam a comunidade como problema?'],['imagem','As imagens mostram diversidade de tons de pele, cabelos, corpos e famílias?'],['credito','Os saberes do território têm crédito a quem os produziu?'],['leitura','Quem não lê com fluência consegue participar?']];
+const DOC=[['Carta 1. Ilustração: todas as pessoas com profissões de prestígio são brancas; a pessoa negra aparece varrendo a rua.',['papeis','imagem'],'Pessoas negras só em papéis subalternos.'],
+['Carta 2. Pinte o rosto da médica com o lápis “cor de pele” (rosa claro).',['termos'],'Expressão que toma uma cor de pele como padrão.'],
+['Carta 3. A receita de remédio caseiro da comunidade aparece como “crendice popular”, sem dizer quem ensinou.',['credito','quem'],'Saber do território desqualificado e sem crédito.'],
+['Carta 4. Leia o texto de duas páginas e responda às dez perguntas abaixo.',['leitura'],'Exige leitura fluente e fecha a participação de quem ainda não lê.'],
+['Carta 5. A história do bairro é contada pela prefeitura; os moradores antigos não aparecem.',['__comunidade'],'Quem conta a história? Isso só se confere conversando com a comunidade. Nenhuma pergunta do revisor resolve sozinha.']];
+let S={ins:[],runs:0};
+function draw(){const qs=$('#qs');qs.innerHTML='';Q.forEach(([k,t])=>{const on=S.ins.includes(k);qs.append(h('button',{class:'q'+(on?' on':''),'aria-pressed':on?'true':'false',on:{click:()=>tog(k)}},(on?'✓ ':'+ ')+t))});
+ const ins=$('#ins');ins.innerHTML='';if(!S.ins.length)ins.append(h('p',{class:'mut'},'Nenhuma pergunta ainda.'));S.ins.forEach(k=>ins.append(h('li',{},Q.find(x=>x[0]===k)[1],h('button',{'aria-label':'Retirar',on:{click:()=>tog(k)}},'×'))));$('#slots').textContent=S.ins.length+' de 4';
+ const d=$('#doc');d.innerHTML='';DOC.forEach((x,i)=>d.append(h('div',{class:'ln',id:'l'+i},x[0])))}
+function tog(k){const i=S.ins.indexOf(k);if(i>=0)S.ins.splice(i,1);else{if(S.ins.length>=4){toast('A instrução tem quatro espaços. Retire uma pergunta antes.');return}S.ins.push(k)}draw()}
+$('#run').onclick=()=>{if(!S.ins.length){toast('Escolha pelo menos uma pergunta.');return}draw();S.runs++;const sc=$('#scan');sc.classList.remove('on');void sc.offsetWidth;sc.classList.add('on');let hit=0;
+ DOC.forEach((x,i)=>setTimeout(()=>{const el=$('#l'+i);const by=x[1].filter(k=>S.ins.includes(k));if(by.length){hit++;el.classList.add('hit');el.append(h('span',{class:'tg'},'✓ Apontado: '+x[2]))}else{el.classList.add('miss');el.append(h('span',{class:'tg'},x[1][0]==='__comunidade'?'✗ Ficou de fora: '+x[2]:'✗ Deixou passar: '+x[2]))}
+  if(i===DOC.length-1){$('#score').textContent=`Rodada ${S.runs}: ${hit} de 5 problemas apontados.`;report(hit)}},250*(i+1)))};
+function report(hit){const r=$('#rep');r.hidden=false;r.innerHTML='';const miss=DOC.filter(x=>!x[1].some(k=>S.ins.includes(k))&&x[1][0]!=='__comunidade');
+ r.append(h('h2',{},'O que esta rodada mostrou'),h('p',{},hit>=4?'Seu revisor apontou quase tudo o que uma lista de perguntas consegue apontar.':`Seu revisor deixou passar ${miss.length} problema(s) que alguma pergunta poderia apontar. Troque perguntas e rode de novo.`),
+  h('p',{},'A carta 5 lembra um limite: quem conta a história do bairro só se confere com as pessoas do bairro. O revisor ajuda a ver, mas não substitui essa conversa.'),h('p',{class:'mut'},'No seu recurso, o teste é o mesmo: rode a instrução em um documento em que você já sabe onde estão os problemas, antes de confiar nela.'))}
+$('#dl').onclick=()=>{const t='INSTRUÇÃO DO REVISOR\n\nFinalidade: revisar um recurso didático com perguntas de relações étnico-raciais e dos meus princípios.\n\nPerguntas:\n'+S.ins.map((k,i)=>`${i+1}. ${Q.find(x=>x[0]===k)[1]}`).join('\n')+'\n\nFormato da resposta: tabela com trecho, pergunta relacionada, o que foi observado e sugestão. Quando não for possível verificar, escreva “não é possível verificar” e explique.\n\nLimites: não reescreva o recurso; não invente informações sobre a comunidade.';download('instrucao_do_revisor.txt',t)};
+$('#pdfb').onclick=()=>{if(!S.ins.length){toast('Escolha as perguntas primeiro.');return}pdf('Instrução do revisor',`<h1>Instrução do revisor</h1><p><b>Finalidade:</b> revisar um recurso didático com perguntas de relações étnico-raciais e dos meus princípios.</p><h2>Perguntas</h2><ol>${S.ins.map(k=>`<li>${esc(Q.find(x=>x[0]===k)[1])}</li>`).join('')}</ol><p><b>Formato da resposta:</b> tabela com trecho, pergunta relacionada, o que foi observado e sugestão. Quando não for possível verificar, escrever “não é possível verificar” e explicar.</p><p><b>Limites:</b> não reescrever o recurso; não inventar informações sobre a comunidade.</p><p><b>Rodadas de teste:</b> ${S.runs}. ${esc($('#score').textContent)}</p>`)};
+draw();
+</script></body></html>

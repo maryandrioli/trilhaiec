@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Óculos de barreiras</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ob{display:grid;grid-template-columns:260px 1fr 260px;gap:14px}@media(max-width:1050px){.ob{grid-template-columns:1fr}}.card h2{margin:0 0 8px;font-size:19px}
+.gl button,.fx label{display:flex;width:100%;margin:4px 0;font-size:15px;text-align:left}.gl button[aria-pressed=true]{background:var(--tx);color:#fff;border-color:var(--tx)}
+.fx label{gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:6px 8px;cursor:pointer}.fx input{width:20px;height:20px}
+.lens{font-weight:700;margin-bottom:8px}.stage{border-radius:18px;overflow:hidden;transition:filter .4s}
+.carta{background:#fff;border:3px solid #ddd;border-radius:18px;padding:14px;max-width:520px;margin:0 auto}
+.carta h3{margin:0 0 6px;font-size:var(--fs,16px)}.carta p{font-size:var(--fs,13px);color:var(--tc,#888);margin:6px 0}
+.opts{display:flex;gap:8px;margin-top:8px}.opt{flex:1;border-radius:10px;padding:10px;color:#fff;font-weight:700;text-align:center;font-size:var(--fs,13px)}
+.drag{border:2px dashed #aaa;border-radius:10px;padding:8px;margin-top:8px;font-size:var(--fs,13px)}.tbar{height:8px;background:#B0244F;border-radius:4px;margin-top:8px;animation:tb 20s linear infinite}@keyframes tb{from{width:100%}to{width:0}}
+.srv{background:var(--tx);color:#fff;border-radius:14px;padding:14px;font-family:monospace;font-size:15px;line-height:1.6}.srv b{color:var(--yel)}
+.barr{margin-top:10px;border-radius:12px;padding:10px}.barr.no{background:#fbe1ea}.barr.ok{background:#e4f3dc}
+.pour{list-style:none;padding:0;margin:6px 0;font-size:14px}.pour li{margin:3px 0}</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="11" cy="22" r="8" fill="none" stroke="#3E7D23" stroke-width="4"/><circle cx="29" cy="22" r="8" fill="none" stroke="#3E7D23" stroke-width="4"/><path d="M19 21h2M3 18l-1-4M37 18l1-4" stroke="#3E7D23" stroke-width="3"/></svg></div><div><h1>Óculos de barreiras</h1><p>Módulo 5 · veja a carta com outros olhos e remova as barreiras</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>Ponha os <b>óculos de barreiras</b> e veja uma carta do jogo da Lúcia (fictícia) como outras pessoas a veem ou usam. Depois, ligue os <b>ajustes</b> que removem cada barreira.</p>
+<ol><li>Escolha um par de óculos. A carta muda e o painel mostra a barreira.</li><li>Ligue os ajustes que resolvem. No modo leitor de tela, escreva o texto alternativo da imagem.</li><li>Quando todas as barreiras caem, as colunas da casa (P, O, U, R) se acendem.</li></ol>
+<p>Os óculos são uma aproximação, para provocar o olhar. Eles não substituem o teste com pessoas usuárias.</p></details>
+<div class="ob"><section class="card"><h2>Óculos</h2><div id="glasses" class="gl"></div><h2 style="margin-top:14px">Ajustes</h2><div id="fixes" class="fx"></div></section>
+<section class="card"><div class="lens" id="lensname" aria-live="polite"></div><div id="stage" class="stage"></div><div id="sr" class="srv" hidden></div><div id="bar" class="barr" aria-live="polite"></div></section>
+<section class="card"><h2>Casa POUR</h2><svg viewBox="0 0 220 200" id="house" role="img" aria-label="Casa com quatro colunas"><path d="M10 70L110 10L210 70z" fill="#3E7D23"/><rect x="20" y="70" width="180" height="110" fill="#fff" stroke="#3E7D23" stroke-width="4"/><g id="cols"></g><rect x="10" y="180" width="200" height="12" fill="#E8A040"/></svg><ul id="pour" class="pour"></ul><div class="row" style="margin-top:8px"><button id="dl">Baixar (.txt)</button><button class="p" id="pdfb">Salvar em PDF</button></div></section></div>
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const G=[['nenhum','Sem óculos'],['baixa','Baixa visão'],['cor','Não distingue vermelho e verde'],['leitor','Leitor de tela'],['mouse','Sem mouse (só teclado)'],['tempo','Precisa de mais tempo'],['leitura','Ainda não lê com fluência']];
+const F=[['fonte','Fonte grande (20 pt)','P'],['contraste','Contraste alto','P'],['alt','Texto alternativo na imagem','P'],['icone','Não depender só da cor (ícones e palavras)','P'],['botoes','Botões no lugar de arrastar','O'],['semtempo','Sem limite de tempo','O'],['simples','Linguagem simples e frases curtas','U'],['audio','Áudio da carta','U'],['estrutura','Título e ordem de leitura marcados','R']];
+const NEED={baixa:['fonte','contraste'],cor:['icone'],leitor:['alt','estrutura'],mouse:['botoes'],tempo:['semtempo'],leitura:['simples','audio']};
+const TXT={baixa:'Texto pequeno e cinza claro: com a visão embaçada, fica ilegível.',cor:'As opções “certo” e “errado” só se distinguem pela cor.',leitor:'O leitor de tela lê “imagem” sem saber o que ela mostra, e não há título marcado.',mouse:'Para responder, é preciso arrastar com o mouse.',tempo:'A barra vermelha acaba em 20 segundos e a carta fecha.',leitura:'Frase longa, com palavras difíceis, e nenhuma alternativa em áudio.'};
+let S={g:'nenhum',f:{},alt:''};
+function draw(){const gl=$('#glasses');gl.innerHTML='';G.forEach(([k,n])=>gl.append(h('button',{'aria-pressed':S.g===k?'true':'false',on:{click:()=>{S.g=k;draw()}}},'👓 '+n)));
+ const fx=$('#fixes');fx.innerHTML='';F.forEach(([k,n,p])=>{const c=h('input',{type:'checkbox'});c.checked=!!S.f[k];c.onchange=()=>{S.f[k]=c.checked;draw()};fx.append(h('label',{},c,h('span',{},n+' ('+p+')')))});
+ const on=k=>!!S.f[k];const st=$('#stage');st.style.filter=S.g==='baixa'?(on('fonte')&&on('contraste')?'blur(1px)':'blur(2.4px)'):S.g==='cor'?'grayscale(1)':'none';
+ const simple=on('simples');const c=h('div',{class:'carta',style:`--fs:${on('fonte')?'20px':'13px'};--tc:${on('contraste')?'#111':'#9a9a9a'};border-color:${on('contraste')?'#111':'#ddd'}`},
+  h(on('estrutura')?'h3':'div',{style:'font-weight:700'},'Carta 7 · Que palavra nasceu?'),
+  h('div',{html:'<svg viewBox="0 0 300 80" width="100%" aria-hidden="true"><rect width="300" height="80" fill="#fdf3d8"/><ellipse cx="120" cy="50" rx="34" ry="20" fill="#F2C230"/><circle cx="150" cy="32" r="15" fill="#F2C230"/><path d="M163 31l14 4-14 4z" fill="#E8A040"/><circle cx="154" cy="28" r="2.5" fill="#23253A"/><text x="210" y="56" font-family="Arial" font-weight="700" font-size="30" fill="#23253A">PATO</text></svg>'}),
+  h('p',{},simple?'Troque o P de PATO por G. Que palavra nasceu?':'Proceda à substituição do grafema inicial do vocábulo apresentado pelo grafema G e identifique o item lexical resultante.'),
+  on('audio')?h('p',{},'🔊 Ouvir a carta'):null,
+  h('div',{class:'opts'},h('div',{class:'opt',style:'background:#2e8b57'},on('icone')?'✓ GATO':'GATO'),h('div',{class:'opt',style:'background:#c0392b'},on('icone')?'✗ GALO':'GALO')),
+  on('botoes')?h('div',{class:'drag'},'Escolha com os botões: [ GATO ] [ GALO ]'):h('div',{class:'drag'},'Arraste a letra G até a resposta certa.'),on('semtempo')?null:h('div',{class:'tbar'}));
+ st.innerHTML='';st.append(c);
+ const sr=$('#sr');sr.hidden=S.g!=='leitor';if(S.g==='leitor'){sr.innerHTML='';sr.append(h('div',{},on('estrutura')?h('b',{},'Título, nível 3: '):'',`Carta 7, que palavra nasceu? `),h('div',{},on('alt')&&S.alt.trim()?[h('b',{},'Imagem: '),S.alt]:[h('b',{},'Imagem'),' (sem descrição)']),h('div',{},simple?'Troque o P de PATO por G. Que palavra nasceu?':'Proceda à substituição do grafema inicial...'));
+  if(on('alt')){const ta=h('textarea',{'aria-label':'Texto alternativo',placeholder:'Escreva o texto alternativo: o que a imagem mostra e para que serve na carta.',style:'margin-top:8px;color:var(--tx)'});ta.value=S.alt;ta.oninput=()=>{S.alt=ta.value;sr.firstChild.nextSibling.innerHTML='<b>Imagem: </b>'+ta.value.replace(/</g,'&lt;');bar()};sr.append(ta)}}
+ $('#lensname').textContent=S.g==='nenhum'?'Sem óculos: a carta como foi desenhada.':'Com os óculos: '+G.find(x=>x[0]===S.g)[1];
+ bar();
+ const P={P:['fonte','contraste','alt','icone'],O:['botoes','semtempo'],U:['simples','audio'],R:['estrutura']};const cols=$('#cols');cols.innerHTML='';const L=$('#pour');L.innerHTML='';
+ Object.entries(P).forEach(([k,ks],i)=>{const d=ks.filter(on).length,t=ks.length;const col=['#3840C8','#D83060','#2F7F7F','#6A3FB5'][i];const hgt=90*d/t;
+  cols.innerHTML+=`<rect x="${32+i*44}" y="85" width="32" height="90" rx="5" fill="#eee"/><rect x="${32+i*44}" y="${175-hgt}" width="32" height="${hgt}" rx="5" fill="${col}"/><text x="${48+i*44}" y="135" text-anchor="middle" font-family="Arial" font-weight="700" font-size="18" fill="#23253A">${k}</text>`;
+  L.append(h('li',{},`${k} (${['perceptível','operável','compreensível','robusto'][i]}): ${d} de ${t}`))})}
+function bar(){const on=k=>!!S.f[k];const b=$('#bar');if(S.g==='nenhum'){b.className='barr';b.textContent='Escolha um par de óculos para ver a carta de outro jeito.'}else{const ok=NEED[S.g].every(on)&&(S.g!=='leitor'||S.alt.trim().length>15);b.className='barr '+(ok?'ok':'no');b.textContent=ok?'Barreira removida com: '+NEED[S.g].map(k=>F.find(x=>x[0]===k)[1]).join(' + ')+'.':'Barreira: '+TXT[S.g]+(S.g==='leitor'&&on('alt')&&S.alt.trim().length<=15?' Escreva um texto alternativo que descreva a imagem.':'')}}
+$('#dl').onclick=()=>download('ajustes_de_acessibilidade.txt','AJUSTES DE ACESSIBILIDADE\n\n'+F.map(([k,n,p])=>`[${S.f[k]?'x':' '}] ${n} (${p})`).join('\n')+`\n\nTexto alternativo: ${S.alt||'(não escrito)'}\n\nNão testado com pessoas usuárias: registrar na lista de verificação.`);
+$('#pdfb').onclick=()=>pdf('Ajustes de acessibilidade',`<h1>Ajustes de acessibilidade</h1><table><tr><th>Ajuste</th><th>POUR</th><th>Feito</th></tr>${F.map(([k,n,p])=>`<tr><td>${esc(n)}</td><td>${p}</td><td>${S.f[k]?'sim':'não'}</td></tr>`).join('')}</table><p><b>Texto alternativo:</b> ${esc(S.alt||'(não escrito)')}</p><p>Os óculos são uma aproximação. Registre também o que não foi testado com pessoas usuárias.</p>`);
+draw();
+</script></body></html>

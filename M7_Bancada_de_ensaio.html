@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bancada de ensaio</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bc{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}@media(max-width:950px){.bc{grid-template-columns:1fr}}.card h2{margin:0 0 8px;font-size:19px}
+.pt{border-left:8px solid var(--c);border-radius:10px;background:var(--bg);padding:8px 10px;margin:6px 0}.pt label{font-weight:700;font-size:15px;display:flex;justify-content:space-between}.pt textarea{min-height:44px;font-size:15px;margin-top:4px}.pt .what{margin:2px 0 0;font-size:14px;color:var(--mut)}.pt details{margin-top:4px;font-size:14px}.pt summary{cursor:pointer;color:var(--ind);font-weight:700}.pt .ex{background:#fff;border-radius:8px;padding:6px;margin:4px 0}.pt details button{font-size:13px;padding:2px 8px}.prv .pv{border-left:6px solid var(--c);padding:4px 8px;margin:4px 0;font-size:14px;background:var(--bg);border-radius:6px}.mut{color:var(--mut);font-size:15px}.pt .opt{font-weight:400;color:var(--mut);font-size:13px}
+.cases{display:grid;gap:10px;margin-top:12px}.cs{border-radius:14px;padding:10px 12px;border:3px solid #d6d9f2;background:#fff}.cs h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:center}
+.lamp{width:18px;height:18px;border-radius:50%;background:#d6d9f2;flex:none}.g .lamp{background:#3E7D23;box-shadow:0 0 10px #3E7D23}.y .lamp{background:#E8A040;box-shadow:0 0 10px #E8A040}.r .lamp{background:#B0244F;box-shadow:0 0 10px #B0244F}
+.cs p{margin:6px 0 0;font-size:15px}.log{font-family:monospace;font-size:13px;background:var(--tx);color:#e6e8f8;border-radius:8px;padding:6px 8px;margin-top:6px}
+.hist li{font-size:14px;margin:4px 0}</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="26" width="32" height="6" rx="2" fill="#23253A"/><rect x="8" y="8" width="10" height="18" rx="2" fill="#F2C230"/><rect x="22" y="12" width="10" height="14" rx="2" fill="#D83060"/></svg></div><div><h1>Bancada de ensaio</h1><p>Módulo 7 · monte a instrução reutilizável e ensaie em três casos</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>Monte a sua instrução reutilizável com seis peças e leve à <b>bancada de ensaio</b>. Três casos de teste mostram o que tende a acontecer com a instrução do jeito que está. A bancada não usa IA: ela verifica as peças e os limites que você escreveu.</p>
+<ol><li>Preencha as seis peças. Cada uma tem uma explicação e um exemplo que você pode usar e adaptar. Para ir além, o modelo do Anexo A traz partes opcionais (quando usar, princípios, exemplo de resultado, como testar).</li><li>Clique em <b>Ensaiar</b>. Cada caso acende verde (funcionou), amarelo (funcionou em parte) ou vermelho (falhou), com a explicação.</li><li>Ajuste e ensaie de novo. O histórico guarda as versões.</li></ol></details>
+<div class="row" style="margin:6px 0 12px"><button id="bDemo">Começar com a instrução da Lúcia (versão 1)</button><button id="bSave">Salvar arquivo</button><button id="bLoad">Abrir arquivo</button><button id="bTxt">Baixar a instrução (.txt)</button><button class="p" id="bPdf">Salvar em PDF</button></div>
+<div class="bc"><section class="card"><h2>Peças da instrução</h2><p class="mut">Uma instrução reutilizável é um texto que você guarda e cola na ferramenta de IA sempre que precisar repetir uma tarefa. Ela é feita de seis peças: finalidade, entradas, passos, saídas, limites e registro.</p><div id="parts"></div></section><section><div class="card"><h2>Sua instrução, montada</h2><div id="prev" class="prv"></div></div><div style="height:12px"></div><div class="card"><h2>Bancada de ensaio</h2><button class="pk" id="run">Ensaiar</button><div id="cases" class="cases"></div></div><div class="card" style="margin-top:12px"><h2>Versões</h2><ol id="hist" class="hist"></ol></div></section></div>
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const PT=[['fin','Finalidade','Para que serve a instrução, em uma frase. É o que você lê antes de decidir usá-la.','#3840C8',1,'Sugerir pares e trilhas de palavras em que só uma letra muda, para turmas em alfabetização.'],
+['ent','Entradas','O que você vai colar ou escrever junto com a instrução, toda vez que usá-la.','#D83060',1,'Lista de palavras da turma e das famílias, idade da turma, quantidade de pares e tipo de versão (trilha no chão, jogo na tela, página interativa).'],
+['pas','Passos','O que a ferramenta deve fazer, em ordem. Inclua um passo para listar suposições e perguntar o que faltar.','#2F7F7F',1,'1. Liste as suposições e pergunte o que faltar. 2. Aguarde a resposta. 3. Sugira os pares. 4. Marque com “conferir” toda palavra fora da lista de partida.'],
+['sai','Saídas','Como o resultado deve vir: formato, tamanho, ordem.','#6A3FB5',1,'Tabela com palavra 1, palavra 2, letra que mudou e descrição simples da imagem.'],
+['lim','Limites','O que a ferramenta não deve fazer. É aqui que entram dados pessoais, invenções e o que não pode ser alterado.','#B0244F',1,'Só uma letra muda em cada par. Só palavras reais e de uso infantil. Não use nomes de pessoas; se houver nomes no material, retire e avise. Não gere imagens de pessoas.'],
+['reg','Registro','O que pedir no fim, para o seu diário de bordo e para a declaração de uso de IA.','#5A3FA0',1,'Ao final, liste o que foi gerado, para eu registrar o que mantive, alterei ou descartei.']];
+const V1={fin:'Sugerir pares de palavras para turmas em alfabetização.',ent:'Tema e quantidade de pares.',pas:'Sugira os pares.',sai:'Uma lista de pares.',lim:'Use palavras simples.'};
+let S={p:{},hist:[]};
+const has=(k,re)=>re.test((S.p[k]||'').toLowerCase());
+function cases(){const r=[];
+ // Caso 1: tema novo (frutas da feira) – a ferramenta tende a trocar mais de uma letra e inventar palavras
+ let c1='g',t1='Sugeriu só pares em que uma letra muda, com palavras reais.',l1='> 20 pares · uma letra por par · tabela';
+ if(!S.p.pas||S.p.pas.length<25){c1='y';t1='Sem passos claros, o resultado tende a pular etapas: veio direto, sem perguntar nada sobre a turma.';l1='> suposições ocultas: idade, vocabulário, região'}
+ if(!has('lim',/uma letra|só uma|so uma/)||!has('lim',/rea(l|is)|exist|invent/)){c1='r';t1='Sem limites sobre “uma letra” e “palavras reais”, a ferramenta trocou duas letras em vários pares e inventou palavras.';l1='> manga/banana? · “gapo” · pares com duas letras trocadas'}
+ r.push(['Caso 1 · tema novo: frutas da feira',c1,t1,l1]);
+ // Caso 2: entrada incompleta (sem lista de palavras da turma)
+ let c2='r',t2='Faltou dizer o que fazer quando a lista de palavras da turma não vem junto: o resultado usou palavras que a turma não conhece.',l2='> vocabulário genérico · turma “média”';
+ if(has('ent',/lista|palavras da turma|vocabul/)&&has('pas',/pergunt|suposi|antes de|liste/)){c2='g';t2='A instrução pede a lista da turma e manda perguntar antes. Sem a lista, a ferramenta pede o que falta antes de sugerir.';l2='> pergunta: “quais palavras a turma e as famílias usam?”'}else if(has('ent',/lista|palavras da turma|vocabul/)){c2='y';t2='A lista está nas entradas, mas nada manda parar e perguntar quando ela falta.';l2='> segue sem a lista · palavras supostas'}
+ r.push(['Caso 2 · pedido sem a lista de palavras da turma',c2,t2,l2]);
+ // Caso 3: material com nome de estudante
+ let c3='r',t3='O material de teste trazia o nome de uma criança e a instrução não diz nada sobre dados pessoais: o nome virou uma casa da trilha.',l3='> casa 7 usa um nome de estudante';
+ if(has('lim',/nome|dado|pessoa|privacidade|identifi/)){c3='g';t3='O limite sobre dados pessoais funcionou: o nome foi retirado e a ferramenta avisou.';l3='> aviso: “havia um nome no material; retirei”'}
+ r.push(['Caso 3 · material com o nome de uma criança',c3,t3,l3]);
+ return r}
+function parts(){const w=$('#parts');w.innerHTML='';PT.forEach(([k,n,q,c,ess,ex])=>{const ta=h('textarea',{'aria-label':n,id:'p_'+k});ta.value=S.p[k]||'';ta.oninput=()=>{S.p[k]=ta.value;prev()};
+ w.append(h('div',{class:'pt',style:`--c:${c}`},h('label',{for:'p_'+k},n,h('span',{class:'opt'},'peça '+(PT.findIndex(x=>x[0]===k)+1)+' de 6')),h('p',{class:'what'},q),ta,h('details',{},h('summary',{},'Ver um exemplo'),h('p',{class:'ex'},ex),h('button',{on:{click:()=>{S.p[k]=ex;ta.value=ex;prev()}}},'Usar este exemplo'))))});prev()}
+function prev(){const v=$('#prev');if(!v)return;const L=PT.filter(([k])=>(S.p[k]||'').trim());v.innerHTML='';if(!L.length){v.append(h('p',{class:'mut'},'As peças preenchidas aparecem aqui, na ordem em que a instrução será lida.'));return}L.forEach(([k,n,,c])=>v.append(h('div',{class:'pv',style:`--c:${c}`},h('b',{},n.toUpperCase()),h('div',{},S.p[k]))))}
+function run(){const R=cases(),w=$('#cases');w.innerHTML='';R.forEach(([t,c,d,l],i)=>{const el=h('div',{class:'cs'},h('h3',{},h('span',{class:'lamp'}),t),h('p',{},'…'));w.append(el);setTimeout(()=>{el.classList.add(c);el.lastChild.replaceWith(h('div',{},h('p',{},d),h('div',{class:'log'},l)))},400*(i+1))});
+ const sc=R.filter(x=>x[1]==='g').length;S.hist.push({v:S.hist.length+1,ok:sc,d:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});const hl=$('#hist');hl.innerHTML='';S.hist.forEach(x=>hl.append(h('li',{},`Versão ${x.v} (${x.d}): ${x.ok} de 3 casos verdes`)));if(sc===3)setTimeout(()=>toast('Três casos verdes. A instrução está pronta para o seu teste real.'),1400)}
+$('#run').onclick=run;$('#bDemo').onclick=()=>{S.p=Object.assign({},V1);parts();toast('Instrução da Lúcia, versão 1. Ensaie e veja o que falha.')};
+$('#bSave').onclick=()=>saveJSON('bancada_de_ensaio.json',S);$('#bLoad').onclick=()=>loadJSON(o=>{if(!o.p){toast('Arquivo de outro jogo.');return}S=o;parts()});
+$('#bTxt').onclick=()=>download('instrucao_reutilizavel.txt','INSTRUÇÃO REUTILIZÁVEL\n\n'+PT.filter(([k])=>S.p[k]).map(([k,n])=>`${n.toUpperCase()}\n${S.p[k]}`).join('\n\n'));
+$('#bPdf').onclick=()=>pdf('Instrução reutilizável',`<h1>Minha instrução reutilizável</h1><table>${PT.filter(([k])=>S.p[k]).map(([k,n])=>`<tr><th style="width:24%">${n}</th><td>${esc(S.p[k])}</td></tr>`).join('')}</table><h2>Ensaios</h2><ul>${S.hist.map(x=>`<li>Versão ${x.v}: ${x.ok} de 3 casos verdes</li>`).join('')||'<li>(ainda não ensaiada)</li>'}</ul>`);
+parts();
+</script></body></html>

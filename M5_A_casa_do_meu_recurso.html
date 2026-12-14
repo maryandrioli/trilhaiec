@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A casa do meu recurso</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.cs{grid-template-columns:1fr}}.part{margin-top:12px}.part h3{margin:0 0 4px;font-size:17px}
+.sug{display:flex;flex-wrap:wrap;gap:6px}.sug button{font-size:13px;padding:3px 9px;border-radius:16px}.mine{list-style:none;padding:0;margin:6px 0}.mine li{display:flex;gap:6px;align-items:center;background:var(--bg);border-radius:8px;padding:4px 8px;margin:3px 0;font-size:15px}.mine li button{margin-left:auto;font-size:12px;padding:0 6px}</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 18L20 6l16 12" fill="none" stroke="#3E7D23" stroke-width="4"/><rect x="8" y="17" width="24" height="17" fill="#E4F3DC" stroke="#3E7D23" stroke-width="3"/><rect x="5" y="34" width="30" height="4" fill="#E8A040"/></svg></div><div><h1>A casa do meu recurso</h1><p>Módulo 5 · piso baixo, paredes amplas e teto alto, tijolo por tijolo</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>Construa a casa do seu recurso, tijolo por tijolo. Cada tijolo é algo que o seu recurso já garante.</p><ul><li><b>Piso baixo:</b> todos conseguem começar.</li><li><b>Paredes amplas:</b> há caminhos diferentes para chegar lá.</li><li><b>Teto alto:</b> quem quiser pode ir longe.</li></ul><p>Use as sugestões ou escreva os seus tijolos. Algumas sugestões vêm dos critérios do Tinkering (Tinkering Studio, Exploratorium), que também usam a ideia de piso baixo, teto alto e paredes amplas. Os espaços vazios mostram o que ainda falta construir.</p></details>
+<div class="row" style="margin:6px 0 12px"><button id="bDemo">Ver a casa da Lúcia</button><button id="bSave">Salvar arquivo</button><button id="bLoad">Abrir arquivo</button><button id="bTxt">Baixar (.txt)</button><button class="p" id="bPdf">Salvar em PDF</button></div>
+<div class="cs"><section class="card"><label for="nome"><b>Meu recurso</b></label><input type="text" id="nome" placeholder="Nome do recurso"><div id="parts"></div></section><section class="card"><svg viewBox="0 0 420 380" id="hs" role="img" aria-label="Casa do recurso"></svg></section></div>
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const P={piso:['Piso baixo','#E8A040',['Dá para começar sem saber ler','Instrução em áudio ou com imagens','Primeiro desafio rápido e fácil','Materiais familiares, acessíveis ou reaproveitados','Entrada fácil, sem modelo pronto para copiar']],paredes:['Paredes amplas','#3840C8',['Mais de um formato (papel, áudio, tela)','Mais de um percurso e mais de um resultado','Jeitos diferentes de responder (desenho, fala, escrita)','Momentos sozinho e em grupo, com troca e remix de ideias','Errar e tentar de novo faz parte']],teto:['Teto alto','#3E7D23',['Desafios extras para quem quiser','O estudante define parte da própria meta','Criar novas cartas ou regras','Pesquisa com a comunidade','Publicar ou ensinar outra turma']]};
+let S={nome:'',b:{piso:[],paredes:[],teto:[]}};
+const LU={nome:'Trilha das palavras que mudam',b:{piso:['Cada palavra com desenho e áudio','Letras móveis de EVA com relevo','Casas largas: cada criança escolhe como avança'],paredes:['Trilha no chão, jogo na tela e página “troque a letra”','Letras de 7 cm com alto contraste','Mais de um percurso e mais de um resultado'],teto:['Inventar casas com palavras trazidas de casa','Criar pares para outra turma','Criar a versão da trilha para outra comunidade']}};
+function parts(){const w=$('#parts');w.innerHTML='';Object.entries(P).forEach(([k,[n,c,sug]])=>{const inp=h('input',{type:'text',placeholder:'Escrever um tijolo meu'});inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim()){add(k,inp.value.trim());inp.value=''}};
+ w.append(h('div',{class:'part'},h('h3',{style:`color:${c}`},n),h('div',{class:'sug'},...sug.map(s=>h('button',{on:{click:()=>add(k,s)}},'+ '+s))),h('div',{class:'row',style:'margin-top:6px'},inp,h('button',{on:{click:()=>{if(inp.value.trim()){add(k,inp.value.trim());inp.value=''}}}},'Pôr tijolo')),h('ul',{class:'mine'},...S.b[k].map((t,i)=>h('li',{},'🧱 '+t,h('button',{'aria-label':'Retirar',on:{click:()=>{S.b[k].splice(i,1);parts();house()}}},'×'))))))})}
+function add(k,t){if(S.b[k].includes(t))return;if(S.b[k].length>=6){toast('Seis tijolos por parte já fazem uma boa casa.');return}S.b[k].push(t);parts();house();toast('Tijolo posto.')}
+function house(){const s=$('#hs');const brick=(x,y,w,t,c,i)=>`<g style="animation:none"><rect x="${x}" y="${y}" width="${w}" height="34" rx="5" fill="${t?c:'#fff'}" stroke="${c}" stroke-width="2" ${t?'':'stroke-dasharray="5 4"'}/><text x="${x+w/2}" y="${y+21}" text-anchor="middle" font-family="Arial" font-size="11" fill="${t?'#fff':c}">${t?esc(t.length>Math.floor(w/6.6)?t.slice(0,Math.floor(w/6.6)-1)+'…':t):'espaço livre'}</text></g>`;
+ const tt=S.b.teto;let g='';g+=`<path d="M20 130L210 20L400 130z" fill="#E4F3DC" stroke="#3E7D23" stroke-width="3"/><text x="210" y="56" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#3E7D23">TETO ALTO</text>`;
+ [[135,66,150],[70,100,138],[212,100,138]].forEach(([x,y,w],i)=>g+=brick(x,y,w,tt[i],'#3E7D23'));
+ g+=`<rect x="40" y="130" width="340" height="190" fill="#fff" stroke="#3840C8" stroke-width="3"/><text x="210" y="150" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#3840C8">PAREDES AMPLAS</text>`;
+ for(let i=0;i<6;i++)g+=brick(52+(i%2)*162,160+Math.floor(i/2)*42,154,S.b.paredes[i],'#3840C8');
+ g+=`<text x="210" y="342" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#9A5B00">PISO BAIXO</text>`;
+ for(let i=0;i<3;i++)g+=brick(14+i*132,348,128,S.b.piso[i],'#C27A10');
+ s.setAttribute('viewBox','0 0 420 390');s.innerHTML=g}
+$('#nome').oninput=e=>S.nome=e.target.value;
+$('#bDemo').onclick=()=>{S=JSON.parse(JSON.stringify(LU));$('#nome').value=S.nome;parts();house();toast('Casa da Lúcia (exemplo fictício).')};
+$('#bSave').onclick=()=>saveJSON('casa_do_recurso.json',S);$('#bLoad').onclick=()=>loadJSON(o=>{if(!o.b){toast('Arquivo de outro jogo.');return}S=o;$('#nome').value=S.nome;parts();house()});
+$('#bTxt').onclick=()=>download('casa_do_recurso.txt',`A CASA DO MEU RECURSO: ${S.nome}\n\n`+Object.entries(P).map(([k,[n]])=>n.toUpperCase()+'\n'+(S.b[k].map(t=>'- '+t).join('\n')||'- (ainda vazio)')).join('\n\n'));
+$('#bPdf').onclick=()=>pdf('A casa do meu recurso',`<h1>A casa do meu recurso: ${esc(S.nome)}</h1>${$('#hs').outerHTML}${Object.entries(P).map(([k,[n]])=>`<h2>${n}</h2><ul>${S.b[k].map(t=>`<li>${esc(t)}</li>`).join('')||'<li>(ainda vazio)</li>'}</ul>`).join('')}`);
+parts();house();
+</script></body></html>

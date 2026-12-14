@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ateliê em duas voltas</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.grid{display:grid;grid-template-columns:minmax(300px,1fr) 1.05fr;gap:16px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.board svg{width:100%;height:auto;display:block}
+.legend{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:800px){.legend{grid-template-columns:1fr 1fr}}
+.legend li{border-radius:12px;padding:8px 10px;color:#fff;font-size:14px}.legend b{display:block;font-size:16px}
+.stops{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.stops button{font-size:14px;padding:4px 9px}
+.stops button.done{background:var(--bg3);border-color:var(--teal);color:#1d5a5a}.stops button[aria-current=step]{background:var(--yel);border-color:#b58a00;color:var(--tx)}
+.hd{border-radius:16px;padding:14px 16px;color:#fff;animation:fl .35s}@keyframes fl{from{transform:rotateY(60deg);opacity:.3}}
+.hd .lap{font-size:14px}.hd h2{margin:2px 0 4px;font-size:22px}
+.box{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px}.box h3{margin:0 0 4px;font-size:16px}
+.fld{margin-top:8px}.fld label{font-weight:700;font-size:15px;display:block}.fld textarea{min-height:54px}
+.ia{display:inline-block;border-radius:10px;padding:2px 10px;font-size:13px;font-weight:700;margin-top:6px}.ia.on{background:#fff;color:#3840C8}.ia.off{background:#ffffff55;color:#fff}
+.chk label{display:inline-flex;gap:6px;align-items:center;background:#fff;border-radius:10px;padding:4px 10px;margin:3px;font-size:15px}
+table.cmp{width:100%;border-collapse:separate;border-spacing:0 8px}table.cmp th{text-align:left;font-size:15px;color:var(--mut)}
+table.cmp td{background:var(--bg);padding:10px;border-radius:10px;vertical-align:top;width:42%;font-size:15px}table.cmp td.st{width:16%;font-weight:700;color:#fff}
+.choose label{display:block;margin:4px 0}
+.seedfly{position:fixed;font-size:26px;pointer-events:none;animation:fly 1s ease forwards;z-index:40}@keyframes fly{to{transform:translateY(-120px) scale(1.6);opacity:0}}
+</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 20m0 0a3 3 0 1 1 3 3a7 7 0 1 1-7-7a11 11 0 1 1 11 11a15 15 0 1 1-15-15" fill="none" stroke="#3840C8" stroke-width="3" stroke-linecap="round"/></svg></div><div><h1>Ateliê em duas voltas</h1><p>Módulo 3 · a espiral da Aprendizagem Criativa, com as mãos e com IA</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>A espiral da Aprendizagem Criativa (Mitchel Resnick) tem cinco momentos que se repetem: <b>imaginar</b>, <b>criar</b>, <b>brincar</b>, <b>compartilhar</b> e <b>refletir</b>. Cada volta parte do que a anterior ensinou.</p>
+<p>Neste ateliê, você dá <b>duas voltas</b> com a mesma parte do seu recurso:</p>
+<ul><li><b>Volta 1, com as mãos e sem IA:</b> papel, papelão, desenho. Ela serve de base para comparar.</li>
+<li><b>Volta 2, com IA onde você decidir:</b> no primeiro momento (imaginar), você escolhe em quais momentos a IA entra e em quais não entra.</li></ul>
+<p>Em cada parada, o cartão diz <b>o que fazer</b> e <b>o que registrar</b> (frases curtas bastam). Cada registro rende uma semente. No fim, o mural mostra as duas voltas lado a lado. Você pode salvar o arquivo e continuar depois, ou salvar o mural em PDF.</p></details>
+
+<div class="row" style="margin:6px 0 12px"><button id="bDemo">Ver o ateliê da Lúcia</button><button id="bSave">Salvar arquivo</button><button id="bLoad">Abrir arquivo</button><button id="bReset">Recomeçar</button><span class="chip" id="seeds" aria-live="polite">Sementes: 0 de 10</span></div>
+<ol class="legend" aria-label="Momentos da espiral"></ol>
+<div class="grid">
+ <div class="card board"><svg id="sp" viewBox="-30 20 580 500" role="img" aria-labelledby="spT"><title id="spT">Tabuleiro em espiral com dez paradas</title></svg>
+  <ol id="stops" class="stops" aria-label="Paradas"></ol></div>
+ <div class="card" id="panel" aria-live="polite"></div>
+</div>
+<section id="mural" class="card" hidden style="margin-top:16px"></section>
+
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const ST=[{k:'imaginar',n:'Imaginar',c:'#C2410C',d:'pensar no que criar e como'},{k:'criar',n:'Criar',c:'#D83060',d:'dar forma à ideia'},{k:'brincar',n:'Brincar',c:'#8A6A00',d:'mexer, experimentar, testar variações'},{k:'compartilhar',n:'Compartilhar',c:'#2F7F7F',d:'mostrar e ouvir outras pessoas'},{k:'refletir',n:'Refletir',c:'#3840C8',d:'olhar para o processo e decidir'}];
+const LAPS=['Volta 1 · com as mãos, sem IA','Volta 2 · com IA onde você decidir'];
+const STEP=[
+ {imaginar:['Imagine a turma usando o recurso. Escolha uma única parte para construir nesta volta (uma carta, uma regra, uma casa, uma página). Também vale partir de um recurso que você já usa e torná-lo mais aberto à exploração.',[['parte','Que parte vou construir?'],['cena','Como imagino a turma usando essa parte?']]],
+  criar:['Construa essa parte com materiais simples: papel, papelão, desenho, objetos. Não precisa ficar bonito, precisa dar para usar.',[['feito','O que construí'],['mat','Materiais que usei']]],
+  brincar:['Brinque com o que fez: use, jogue, mexa e experimente variações (troque uma regra, mude a ordem, tente com outra pessoa). Depois, situe o recurso no espectro do brincar: brincar livre, brincar guiado ou jogo com objetivo de aprendizagem.',[['exp','O que experimentei'],['acont','O que aconteceu, e o que me surpreendeu'],['espectro','Onde o recurso está no espectro do brincar, e por quê']]],
+  compartilhar:['Mostre a alguém (colega, familiar, estudante) e ouça, sem explicar demais.',[['quem','A quem mostrei'],['ouvi','O que a pessoa fez, disse ou perguntou']]],
+  refletir:['Olhe para a volta inteira e decida o que levar para a próxima.',[['mant','O que mantenho'],['muda','O que quero mudar']]]},
+ {imaginar:['Antes de abrir qualquer ferramenta: em quais momentos desta volta a IA vai entrar? Em quais não vai? O que você espera receber?',[['porque','Por que a IA entra nesses momentos, e não em outros?'],['espera','O que espero receber da IA']]],
+  criar:['Crie a mesma parte da volta 1, agora em uma versão digital. Se a IA entra aqui, monte o pedido (o jogo “Pedido em blocos” ajuda) e use o modelo escolhido. Sem IA, a Oficina do jogo também gera versões digitais.',[['modelo','Modelo e ferramenta usados (ou “sem IA”)'],['pedido','O que pedi, em uma frase'],['veio','O que veio, em poucas palavras']]],
+  brincar:['Brinque com o resultado: use como a turma usaria, peça variações, troque uma palavra do pedido ou compare com o resultado de outro modelo.',[['exp','O que experimentei'],['muda','O que mudou no resultado']]],
+  compartilhar:['Mostre as duas versões a alguém, sem dizer qual teve IA. Qual a pessoa escolhe? Por quê?',[['escolha','Qual a pessoa escolheu'],['porque','Por quê']]],
+  refletir:['Compare as duas voltas com os seus princípios e expectativas. O que precisou ser conferido?',[['ampliou','Em que a IA ampliou a minha ideia'],['generico','Onde veio algo genérico, inventado ou que precisou de checagem']]]}];
+const blank=()=>({cur:0,r:Array(10).fill(null).map(()=>({})),done:Array(10).fill(false),ia:{criar:true,brincar:true,compartilhar:false,refletir:false},escolha:'',porque:''});
+let S=blank();
+const DEMO={cur:9,done:Array(10).fill(true),ia:{criar:true,brincar:true,compartilhar:false,refletir:false},escolha:'combinação',porque:'A trilha no chão continua como versão principal, porque nela as crianças se movem e inventam casas (princípios 1 e 4). A página “troque a letra” entra como estação em duplas, para quem precisa ouvir as palavras (princípio 3).',
+ r:[{parte:'Um trecho de 16 casas da trilha de palavras, do pato à bola.',cena:'Grupos pulando de casa em casa, dizendo a palavra nova e discutindo que letra mudou.'},{feito:'16 casas de folha A4 coladas com fita crepe no chão do pátio, com palavra e desenho.',mat:'Fita crepe, folhas A4, canetinhas, um dado grande de espuma.'},{exp:'Joguei com minha sobrinha (6 anos) e uma colega; troquei a ordem de algumas casas.',acont:'Ela confundiu o desenho de rato com o de camundongo e travou quando mudavam duas letras. Adorou inventar uma casa.',espectro:'Brincar guiado: há uma trilha e regras, mas as crianças criam casas e escolhem como avançar.'},{quem:'Rafael, colega de Matemática.',ouvi:'Perguntou em que momento as crianças decidem algo no jogo.'},{mant:'A trilha no chão e a casa que as crianças inventam.',muda:'Refazer pares em que mudam duas letras e trocar desenhos ambíguos.'},
+  {porque:'A IA entra para sugerir pares a partir da lista da turma e para criar versões na tela. Imaginar, compartilhar e refletir ficam comigo, com a turma e com as famílias.',espera:'Pares em que só uma letra muda e uma página interativa com áudio.'},{modelo:'Modelo A, em uma ferramenta de uso geral (plano gratuito); depois, o modelo B para comparar.',pedido:'30 pares a partir das palavras da turma e das famílias; depois, a página “troque a letra”.',veio:'30 pares (quatro com problemas) e uma página que funcionou depois de dois ajustes.'},{exp:'Pedi os mesmos pares ao modelo B e testei a página no projetor e no celular.',muda:'O modelo B trouxe palavras mais próximas da turma; o A inventou “gapo”. A página precisou de botões maiores.'},{escolha:'A trilha no chão, com a página como estação.',porque:'Rafael disse que no chão todo mundo participa ao mesmo tempo, e na tela uma dupla por vez.'},{ampliou:'Na quantidade de pares e nas versões digitais (jogo na tela, página interativa, página para as famílias).',generico:'Uma palavra inventada, dois pares com duas letras trocadas e descrições de imagem com um único padrão de pele e cabelo.'}]};
+const N=10,cx=260,cy=262;
+function pts(){const a=[];for(let i=0;i<=400;i++){const t=i/400;const th=t*4.1*Math.PI+0.3;const r=36+t*190;a.push([cx+r*Math.cos(th),cy+r*Math.sin(th)])}return a}
+const P=pts();const stopIdx=i=>Math.round(30+i*(370/(N-1)));
+function svg(t,a,txt){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e}
+function legend(){const l=$('.legend');l.innerHTML='';ST.forEach(s=>l.append(h('li',{style:`background:${s.c}`},h('b',{},s.n),s.d)))}
+function iaIn(i){if(i<5)return false;const k=ST[i%5].k;return k==='imaginar'?false:!!S.ia[k]}
+function drawBoard(){const sv=$('#sp');sv.innerHTML='<title id="spT">Tabuleiro em espiral com dez paradas, de dentro para fora</title>';
+ sv.append(svg('path',{d:'M'+P.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L'),fill:'none',stroke:'#E6E8F8','stroke-width':26,'stroke-linecap':'round'}));
+ const last=Math.max(-1,...S.done.map((v,i)=>v?i:-1));if(last>=0)sv.append(svg('path',{d:'M'+P.slice(0,stopIdx(last)+1).map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L'),fill:'none',stroke:'#5FA83C','stroke-width':10,'stroke-linecap':'round',opacity:.8}));
+ sv.append(svg('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':13,fill:'#4a4d6a'},'início'));
+ for(let i=0;i<N;i++){const [x,y]=P[stopIdx(i)],st=ST[i%5];sv.append(svg('circle',{cx:x,cy:y,r:i===S.cur?21:17,fill:st.c,stroke:S.done[i]?'#5FA83C':'#fff','stroke-width':4}));
+  sv.append(svg('text',{x,y:y+5,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#fff'},S.done[i]?'✓':String(i+1)));
+  sv.append(svg('text',{x:x+(x>cx?26:-26),y:y+4,'text-anchor':x>cx?'start':'end','font-size':12,fill:'#23253A'},st.n+(i<5?' 1':' 2')+(iaIn(i)?' · IA':'')))}
+ const [tx,ty]=P[stopIdx(S.cur)];sv.append(svg('circle',{cx:tx,cy:ty-28,r:11,fill:'#F2C230',stroke:'#23253A','stroke-width':3}));
+ const ol=$('#stops');ol.innerHTML='';for(let i=0;i<N;i++)ol.append(h('li',{},h('button',{class:S.done[i]?'done':'','aria-current':i===S.cur?'step':null,on:{click:()=>go(i)}},`${i+1}. ${ST[i%5].n} · volta ${i<5?1:2}${S.done[i]?' ✓':''}`)));
+ $('#seeds').textContent=`Sementes: ${S.done.filter(Boolean).length} de 10`}
+function go(i){S.cur=i;drawBoard();panel()}
+function panel(){const i=S.cur,st=ST[i%5],lap=i<5?0:1,[fazer,campos]=STEP[lap][st.k];const p=$('#panel');p.innerHTML='';
+ p.append(h('div',{class:'hd',style:`background:${st.c}`},h('div',{class:'lap'},LAPS[lap]+' · parada '+(i+1)+' de 10'),h('h2',{},st.n),lap===1&&st.k!=='imaginar'?h('span',{class:'ia '+(iaIn(i)?'on':'off')},iaIn(i)?'A IA entra neste momento':'Sem IA neste momento'):null),
+  h('div',{class:'box'},h('h3',{},'O que fazer'),h('p',{style:'margin:0'},fazer)));
+ if(lap===1&&st.k==='imaginar'){const ck=h('div',{class:'chk'},h('b',{style:'display:block;margin-bottom:4px'},'Em quais momentos a IA entra nesta volta?'));['criar','brincar','compartilhar','refletir'].forEach(k=>{const c=h('input',{type:'checkbox'});c.checked=!!S.ia[k];c.onchange=()=>{S.ia[k]=c.checked;drawBoard()};ck.append(h('label',{},c,ST.find(x=>x.k===k).n))});p.append(h('div',{class:'box'},ck))}
+ const reg=h('div',{class:'box'},h('h3',{},'O que registrar'));const r=S.r[i];
+ campos.forEach(([k,l])=>{const id=`f${i}_${k}`;const ta=h('textarea',{id,rows:2});ta.value=r[k]||'';ta.oninput=()=>r[k]=ta.value;reg.append(h('div',{class:'fld'},h('label',{for:id},l),ta))});p.append(reg);
+ p.append(h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'p',on:{click:advance}},S.done[i]?'Atualizar e seguir':'Registrar e ganhar a semente'),i>0?h('button',{on:{click:()=>go(i-1)}},'Voltar uma parada'):null))}
+function advance(){const i=S.cur,[,campos]=STEP[i<5?0:1][ST[i%5].k];if(!campos.some(([k])=>(S.r[i][k]||'').trim())){toast('Escreva pelo menos um dos registros antes de seguir.');return}
+ const first=!S.done[i];S.done[i]=true;if(first){const b=$('#panel').getBoundingClientRect();const s=h('div',{class:'seedfly',style:`left:${b.left+b.width/2}px;top:${b.top+40}px`},'🌱');document.body.append(s);setTimeout(()=>s.remove(),1000)}
+ if(S.done.every(Boolean)){drawBoard();mural();return}const nx=Math.min(9,i+1);S.cur=nx;drawBoard();panel();if(nx===5&&first)toast('Fim da volta 1. A volta 2 começa decidindo onde a IA entra.')}
+function cellTxt(i){const[,campos]=STEP[i<5?0:1][ST[i%5].k];return campos.map(([k,l])=>S.r[i][k]?`${l}: ${S.r[i][k]}`:'').filter(Boolean).join('\n')||'(sem registro)'}
+function mural(){const m=$('#mural');m.hidden=false;m.innerHTML='';m.append(h('h2',{},'Mural das duas voltas'),h('p',{},'Leia as duas colunas como se fossem de outra pessoa. O que a volta com IA acrescentou? O que só a volta com as mãos trouxe?'));
+ const t=h('table',{class:'cmp'},h('tr',{},h('th',{},'Momento'),h('th',{},'Volta 1 · sem IA'),h('th',{},'Volta 2 · com IA onde decidi')));
+ ST.forEach((st,k)=>t.append(h('tr',{},h('td',{class:'st',style:`background:${st.c}`},st.n),h('td',{style:'white-space:pre-line'},cellTxt(k)),h('td',{style:'white-space:pre-line'},(k>0?(iaIn(k+5)?'[com IA] ':'[sem IA] '):'')+cellTxt(k+5)))));m.append(t);
+ const ch=h('fieldset',{class:'choose'},h('legend',{style:'font-weight:700'},'O que segue adiante?'));[['papel','a versão feita à mão'],['IA','a versão feita com IA'],['combinação','uma combinação das duas']].forEach(([v,o])=>{const r=h('input',{type:'radio',name:'esc',value:v});r.checked=S.escolha===v;r.onchange=()=>S.escolha=v;ch.append(h('label',{},r,' ',o))});
+ const why=h('textarea',{'aria-label':'Por quê',placeholder:'Por quê? Use os seus princípios e expectativas como critério.'});why.value=S.porque;why.oninput=()=>S.porque=why.value;
+ m.append(ch,why,h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'p',on:{click:toPdf}},'Salvar o mural em PDF'),h('button',{on:{click:()=>saveJSON('atelie_duas_voltas.json',S)}},'Salvar arquivo')));m.scrollIntoView({behavior:'smooth'})}
+function toPdf(){pdf('Ateliê em duas voltas',`<h1>Ateliê em duas voltas</h1><table><tr><th>Momento</th><th>Volta 1 · sem IA</th><th>Volta 2 · com IA onde decidi</th></tr>${ST.map((st,k)=>`<tr><td><b>${st.n}</b></td><td>${esc(cellTxt(k)).replace(/\n/g,'<br>')}</td><td>${k>0?(iaIn(k+5)?'[com IA] ':'[sem IA] '):''}${esc(cellTxt(k+5)).replace(/\n/g,'<br>')}</td></tr>`).join('')}</table><h2>O que segue</h2><p>${esc(S.escolha||'(não escolhido)')}: ${esc(S.porque)}</p>`,true)}
+$('#bSave').onclick=()=>saveJSON('atelie_duas_voltas.json',S);$('#bLoad').onclick=()=>loadJSON(o=>{if(!o.r){toast('Arquivo de outro jogo.');return}S=o;drawBoard();panel();if(S.done.every(Boolean))mural()});
+$('#bDemo').onclick=()=>{S=JSON.parse(JSON.stringify(DEMO));drawBoard();panel();mural();toast('Ateliê da Lúcia (exemplo fictício). Use “Recomeçar” para fazer o seu.')};
+$('#bReset').onclick=()=>{S=blank();$('#mural').hidden=true;drawBoard();panel()};
+legend();drawBoard();panel();
+</script></body></html>

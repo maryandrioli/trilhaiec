@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina do jogo</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button[aria-selected=true]{background:var(--ind);color:#fff}
+.tp label{display:block;margin-top:8px}.two{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.mini svg,.board svg{width:100%;height:auto;background:#fffdf7;border-radius:14px;border:2px solid #e8d9b0}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}.cc{border-radius:12px;border:3px solid var(--c);background:#fff;min-height:110px;overflow:hidden;font-size:14px}.cc b{display:block;background:var(--c);color:#fff;padding:4px 8px;text-transform:uppercase;font-size:12px}.cc p{margin:6px 8px}
+#warn .w{background:#fbe1ea;border-left:6px solid var(--pink);padding:6px 10px;border-radius:8px;margin-top:8px;font-size:15px}
+.pl{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}@media(max-width:900px){.pl{grid-template-columns:1fr}}
+.die{width:62px;height:62px;border-radius:14px;border:3px solid var(--tx);background:#fff;display:grid;place-items:center;font-size:30px;font-weight:800}.die.roll{animation:r .6s}@keyframes r{50%{transform:rotate(180deg) scale(1.2)}}
+.turn{font-weight:700;font-size:18px;margin:10px 0}.log{font-size:14px;max-height:200px;overflow:auto;padding-left:20px}
+.bigcard{max-width:360px;min-height:220px;border-radius:20px;border:5px solid var(--c,#3840C8);background:#fff;margin:14px auto;overflow:hidden;font-size:20px;animation:fl .4s}.bigcard b{display:block;background:var(--c,#3840C8);color:#fff;padding:8px 14px;text-transform:uppercase;font-size:15px}.bigcard p{padding:10px 16px;margin:0}.bigcard.empty{display:grid;place-items:center;color:var(--mut);border-style:dashed}
+@keyframes fl{from{transform:rotateY(80deg)}}
+</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="6" fill="#FCF0DD" stroke="#C2410C" stroke-width="3"/><path d="M9 31V22h8v-8h8V9h6" fill="none" stroke="#3840C8" stroke-width="3"/><rect x="24" y="24" width="10" height="10" rx="2" fill="#D83060"/><circle cx="27" cy="27" r="1.3" fill="#fff"/><circle cx="31" cy="31" r="1.3" fill="#fff"/></svg></div><div><h1>Oficina do jogo</h1><p>Módulo 3 · uma ideia, várias versões: na tela, impressa, no chão e com IA</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>A Oficina do jogo transforma as suas cartas e regras em <b>várias versões do mesmo jogo</b>:</p>
+<ul><li><b>Jogo digital:</b> tabuleiro na tela, com dado, peões para até quatro grupos e cartas que aparecem ao parar nas casas especiais. Há também o modo <b>só cartas</b>, para usar o baralho na tela sem tabuleiro.</li>
+<li><b>Jogo físico:</b> um PDF para imprimir, com o tabuleiro em folha A4 deitada, as cartas com linhas de corte e a página de regras e créditos, e uma versão gigante, com uma casa por folha, para montar no chão.</li>
+<li><b>Mais versões com IA:</b> pedidos prontos para uma ferramenta de IA criar o jogo como página interativa, uma página para manipular o conteúdo das casas, um baralho para projetar, uma página para acrescentar casas e cartas ou um projeto em Scratch.</li></ul>
+<ol><li><b>Jogo:</b> dê um nome, escolha o formato do caminho, o número de casas e de quantas em quantas casas aparece uma carta.</li>
+<li><b>Cartas:</b> escreva uma carta por linha, no formato <i>tipo | texto</i>. Você pode escrever à mão, colar as cartas que vieram de uma ferramenta de IA (o botão “Copiar o pedido de cartas” traz um pedido pronto nesse formato) ou misturar as duas coisas.</li>
+<li><b>Regras:</b> ajuste as regras. Depois, jogue na tela ou gere o PDF.</li></ol>
+<p>Os pedidos com IA funcionam em ferramentas que geram páginas ou artefatos. Confira tudo o que vier, como em qualquer resultado gerado, e decida o que fica.</p></details>
+
+<div class="row" style="margin:6px 0 12px"><button id="bDemo">Começar com o jogo da Lúcia</button><button id="bNew">Jogo em branco</button><button id="bSave">Salvar arquivo</button><button id="bLoad">Abrir arquivo</button></div>
+<div class="tabs" role="tablist"><button role="tab" data-t="cfg" aria-selected="true">1. Jogo</button><button role="tab" data-t="cards">2. Cartas</button><button role="tab" data-t="rules">3. Regras</button><button role="tab" data-t="play">Jogar na tela</button><button role="tab" data-t="deck">Só cartas</button><button role="tab" data-t="print">Imprimir (PDF)</button><button role="tab" data-t="more">Mais versões com IA</button></div>
+<section class="card tp" id="t-cfg"><div class="two"><div>
+ <label for="g_t"><b>Nome do jogo</b></label><input type="text" id="g_t">
+ <label for="g_o"><b>Objetivo do jogo (uma frase)</b></label><input type="text" id="g_o">
+ <label for="g_s"><b>Formato do caminho</b></label><select id="g_s"><option value="serp">serpente (vai e volta)</option><option value="rio">sinuoso</option><option value="esp">espiral</option><option value="circ">circuito</option></select>
+ <label for="g_n"><b>Número de casas</b> <span id="g_nv"></span></label><input type="range" id="g_n" min="12" max="40">
+ <label for="g_k"><b>Uma carta a cada</b> <span id="g_kv"></span> <b>casas</b></label><input type="range" id="g_k" min="2" max="6">
+ <label for="g_a"><b>Nome da casa de partida e da chegada</b></label><div class="row"><input type="text" id="g_a" style="flex:1"><input type="text" id="g_b" style="flex:1"></div>
+ <label for="g_c"><b>Cor principal</b></label><select id="g_c"><option value="#2b6cb0">azul</option><option value="#3E7D23">verde</option><option value="#C2410C">laranja</option><option value="#6A3FB5">roxo</option><option value="#B0244F">vinho</option></select>
+</div><div><div id="mini" class="mini" aria-hidden="true"></div></div></div></section>
+<section class="card tp" id="t-cards" hidden><p class="mut">Uma carta por linha: <b>tipo | texto</b>. Tipos sugeridos: desenhar, contar, decidir, perguntar, mover, trocar, falar, inventar, ajudar. Tipos novos ganham cor automaticamente.</p>
+ <textarea id="g_cards" rows="14" aria-label="Cartas, uma por linha"></textarea>
+ <div class="row" style="margin-top:8px"><button id="bAsk">Copiar o pedido de cartas (para a IA)</button><button id="bAskGame">Copiar o pedido do jogo completo (página interativa)</button><span class="chip" id="ccount"></span></div>
+ <label for="g_h" style="margin-top:12px"><b>Conteúdo das casas (opcional, um por linha)</b></label><p class="mut" style="margin:0">Uma palavra, número ou imagem descrita por casa, na ordem do caminho. Aparece no tabuleiro, na partida e nas casas grandes para o chão. No exemplo da Lúcia, de uma casa para a seguinte muda uma letra.</p>
+ <textarea id="g_h" rows="5" aria-label="Conteúdo das casas, um por linha"></textarea>
+ <div id="warn"></div><div id="cprev" class="cgrid"></div></section>
+
+<section class="card tp" id="t-rules" hidden><label for="g_r"><b>Regras (uma por linha)</b></label><textarea id="g_r" rows="10"></textarea>
+ <label for="g_cr"><b>Créditos, licença e declaração de uso de IA</b></label><textarea id="g_cr" rows="4"></textarea></section>
+<section class="card tp" id="t-play" hidden><div class="pl"><div><div id="board" class="board"></div></div><div>
+ <label for="g_p"><b>Número de grupos</b></label><select id="g_p"><option>2</option><option>3</option><option>4</option></select> <button id="bStart">Começar partida</button>
+ <div id="turn" class="turn" aria-live="polite"></div><div class="row"><div id="die" class="die" aria-hidden="true">?</div><button class="pk" id="bRoll">Rolar o dado</button></div><div id="drawn" aria-live="polite"></div><ol id="log" class="log"></ol></div></div></section>
+<section class="card tp" id="t-deck" hidden><p class="mut">Use o baralho na tela, sem tabuleiro: para rodas de conversa, aquecimento ou jogo em grupo.</p><div class="row"><button class="pk" id="bDraw">Tirar carta</button><button id="bShuf">Embaralhar</button><span class="chip" id="left"></span></div><div class="dk"><div id="dcard" class="bigcard empty">Baralho pronto</div></div></section>
+<section class="card tp" id="t-print" hidden><p>O PDF tem: página 1, o tabuleiro (A4 deitada); páginas seguintes, as cartas (oito por folha, com linhas de corte); última página, as regras e os créditos.</p><p class="mut">Dica: imprima as cartas em papel mais grosso ou cole em papelão. Para jogar com quem não enxerga, cole barbante ou fita com relevo no caminho e grave o áudio das cartas. Na versão do chão, deixe as casas largas e combine que cada criança escolhe como avança.</p><button class="p" id="bPdf">Gerar o PDF para imprimir</button>
+ <h3>Versão gigante, para o chão</h3><p>Uma casa por folha A4, com o número, o conteúdo da casa e a estrela das casas de carta. Cole as folhas no chão do pátio ou da sala: as crianças viram as peças. Inspirado na Escalada do Scratch, de Branquinha (AL), relatada na Coletânea Escolas Criativas.</p><button id="bFloor">Gerar as casas grandes (PDF)</button></section>
+<section class="card tp" id="t-more" hidden><p>Com as mesmas cartas, casas e regras, uma ferramenta de IA pode criar outras versões digitais. Escolha a versão, copie o pedido, cole na ferramenta e confira tudo o que vier antes de usar com a turma.</p>
+ <label for="g_v"><b>Versão</b></label><select id="g_v"><option value="game">Jogo completo em página interativa (tabuleiro, dado e cartas)</option><option value="manip">Página interativa para manipular o conteúdo das casas (por exemplo, trocar uma letra e ver a palavra mudar, com leitura em voz alta)</option><option value="deck">Baralho para projetar, com leitura em voz alta</option><option value="editor">Página simples para a professora ou as famílias acrescentarem casas e cartas</option><option value="scratch">Projeto em Scratch, descrito bloco a bloco</option></select>
+ <div class="row" style="margin-top:8px"><button class="p" id="bAskV">Copiar o pedido desta versão</button></div><pre id="askprev" class="mut" style="white-space:pre-wrap;font-size:14px;background:#f7f5ef;padding:10px;border-radius:10px"></pre></section>
+
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const TC={desenhar:'#D83060',contar:'#3840C8',decidir:'#C2410C',perguntar:'#2F7F7F',mover:'#3E7D23',trocar:'#6A3FB5',falar:'#2F3AA8',inventar:'#B0244F',ajudar:'#9A5B00'};const XC=['#6A3FB5','#9A5B00','#B0244F','#2F3AA8'];
+const LU={t:'Trilha das palavras que mudam',o:'Chegar à árvore trocando uma letra por vez: cada casa é uma palavra nova.',s:'serp',n:20,k:4,a:'Porta da sala',b:'Árvore',c:'#3E7D23',
+h:`pato
+gato
+rato
+mato
+mata
+lata
+gata
+gota
+bota
+bola
+cola
+mola
+mala
+bala
+fala
+sala
+saia
+raia`,
+cards:`trocar | Troque uma letra da palavra desta casa e diga a palavra nova. O grupo confere se ela existe.
+falar | Diga uma palavra que rime com a palavra desta casa.
+inventar | Seu grupo cria uma casa nova: escolham uma palavra trazida de casa e troquem uma letra.
+desenhar | Desenhe a palavra desta casa e a da casa seguinte. O que mudou?
+falar | Bata palmas para cada pedaço da palavra desta casa. Quantas palmas?
+trocar | Que letra mudou entre a casa anterior e esta? Mostre com as letras móveis.
+mover | Avance, do jeito que preferir (pulando, andando, rolando ou apontando), até a próxima casa com nome de bicho.
+inventar | Invente uma palavra que não existe trocando uma letra. Expliquem por que ela não existe.
+ajudar | Ajude outro grupo: escolham juntos uma letra para trocar na palavra dele.
+decidir | O grupo decide: qual palavra da trilha é a mais engraçada? Por quê?
+mover | Volte uma casa e diga, ou leia, a palavra de lá em voz alta.
+ajudar | Ensine a outro grupo uma palavra que a sua família usa e que não está na trilha.`,
+r:`Cada grupo começa na porta da sala. Cada criança escolhe como avança: pulando, andando, rolando ou apontando a casa com uma vareta.
+Na sua vez, role o dado e avance as casas. Diga a palavra da casa em que parou (vale ler, ouvir o áudio ou olhar o desenho).
+Ao parar em uma casa com estrela, tire uma carta e faça o que ela pede com o seu grupo.
+Uma vez por partida, cada grupo pode criar uma casa nova com uma palavra trazida de casa.
+A partida termina quando todos os grupos chegam à árvore.`,
+cr:'Jogo criado por Lúcia Ferraz (professora fictícia, exemplo da trilha), inspirado na Trilha de palavras trocadas (Coruripe/AL) e na Escalada do Scratch (Branquinha/AL), práticas relatadas na Coletânea Escolas Criativas. Palavras da turma e das famílias. Licença CC BY-NC-SA 4.0. Uso de IA: pares de palavras sugeridos por ferramenta de IA, conferidos e selecionados pela autora.'};
+const BL={t:'',o:'',s:'serp',n:20,k:3,a:'Partida',b:'Chegada',c:'#2b6cb0',h:'',cards:'',r:'Na sua vez, role o dado e ande as casas.\nAo parar em uma casa com estrela, tire uma carta.',cr:''};
+let G=JSON.parse(JSON.stringify(LU));let deck=[],dpos=0,pl=[],turn=0,started=false;
+function casas(){return (G.h||'').split('\n').map(l=>l.trim()).filter(Boolean)}
+function casa(i){if(i===0||i===G.n-1)return '';const H=casas();return H.length?H[(i-1)%H.length]:''}
+function cards(){return G.cards.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf('|');return i<0?{t:'carta',x:l}:{t:l.slice(0,i).trim().toLowerCase()||'carta',x:l.slice(i+1).trim()}})}
+function col(t){if(TC[t])return TC[t];const ts=[...new Set(cards().map(c=>c.t))].filter(x=>!TC[x]);return XC[Math.max(0,ts.indexOf(t))%XC.length]}
+function path(){const N=G.n,W=1000,H=700,P=[];if(G.s==='serp'||G.s==='rio'){const per=G.s==='serp'?8:Math.ceil(N/4);const rows=Math.ceil(N/per);for(let i=0;i<N;i++){const r=Math.floor(i/per),c=i%per,cc=r%2?per-1-c:c;let x=90+cc*((W-180)/Math.max(1,per-1)),y=110+r*((H-220)/Math.max(1,rows-1));if(G.s==='rio')y+=Math.sin(cc*1.1)*28;P.push([x,y])}}
+ else if(G.s==='esp'){for(let i=0;i<N;i++){const t=i/(N-1),th=t*3.3*Math.PI,r=310-t*250;P.push([500+r*1.35*Math.cos(th+Math.PI),360+r*0.95*Math.sin(th+Math.PI)])}}
+ else{const per=2*(W-200)+2*(H-200);for(let i=0;i<N;i++){let d=i/N*per;let x,y;if(d<W-200){x=100+d;y=100}else if((d-=W-200)<H-200){x=W-100;y=100+d}else if((d-=H-200)<W-200){x=W-100-d;y=H-100}else{d-=W-200;x=100;y=H-100-d}P.push([x,y])}}return P}
+const special=i=>i>0&&i<G.n-1&&i%G.k===0;
+function boardSVG(tokens=[]){const P=path(),R=Math.min(40,520/Math.sqrt(G.n)+8);let s=`<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tabuleiro: ${esc(G.t)}, ${G.n} casas"><rect width="1000" height="700" fill="#fffdf7"/>`;
+ s+=`<path d="M${P.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')}" fill="none" stroke="${G.c}" stroke-width="${R*1.1}" stroke-linecap="round" stroke-linejoin="round" opacity=".25"/>`;
+ P.forEach(([x,y],i)=>{const sp=special(i),end=i===0||i===G.n-1;s+=`<circle cx="${x}" cy="${y}" r="${end?R*1.15:R*.8}" fill="${end?G.c:sp?'#F2C230':'#fff'}" stroke="${G.c}" stroke-width="4"/>`;
+  s+=sp?`<text x="${x}" y="${y+9}" text-anchor="middle" font-size="${R*.9}" fill="#23253A">★</text>`:`<text x="${x}" y="${y+6}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="${R*.55}" fill="${end?'#fff':'#23253A'}">${i+1}</text>`;
+  const w=casa(i);if(w&&!end)s+=`<text x="${x}" y="${y+R*.8+20}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#23253A">${esc(w)}</text>`;
+  if(end)s+=`<text x="${x}" y="${y+R*1.15+22}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#23253A">${esc(i===0?G.a:G.b)}</text>`});
+ tokens.forEach((p,k)=>{const [x,y]=P[Math.min(p.pos,G.n-1)];s+=`<circle cx="${x+(k%2?14:-14)}" cy="${y+(k>1?14:-14)}" r="13" fill="${p.c}" stroke="#23253A" stroke-width="3"/>`});
+ s+=`<text x="500" y="44" text-anchor="middle" font-family="Arial" font-weight="700" font-size="30" fill="#23253A">${esc(G.t)}</text></svg>`;return s}
+function syncIn(){[['g_t','t'],['g_o','o'],['g_s','s'],['g_n','n'],['g_k','k'],['g_a','a'],['g_b','b'],['g_c','c'],['g_cards','cards'],['g_h','h'],['g_r','r'],['g_cr','cr']].forEach(([id,k])=>{const e=$('#'+id);e.value=G[k];e.oninput=e.onchange=()=>{G[k]=['n','k'].includes(k)?+e.value:e.value;upd()}})}
+function upd(){$('#g_nv').textContent=G.n;$('#g_kv').textContent=G.k;$('#mini').innerHTML=boardSVG();const C=cards();$('#ccount').textContent=C.length+' cartas';
+ const cp=$('#cprev');cp.innerHTML='';C.forEach(c=>cp.append(h('div',{class:'cc',style:`--c:${col(c.t)}`},h('b',{},c.t),h('p',{},c.x))));
+ const w=$('#warn');w.innerHTML='';const pv=priv(G.cards+' '+G.r+' '+G.cr);if(pv.length)w.append(h('div',{class:'w'},'⚠ Parece haver '+pv.join(' e ')+'. Retire antes de imprimir ou compartilhar.'));const long=C.filter(c=>c.x.split(/\s+/).length>30).length;if(long)w.append(h('div',{class:'w'},`${long} carta(s) com mais de 30 palavras: cartas curtas funcionam melhor para quem ainda lê com dificuldade.`))}
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));$$('.tp').forEach(p=>p.hidden=p.id!=='t-'+b.dataset.t);if(b.dataset.t==='play')drawPlay();if(b.dataset.t==='deck')$('#left').textContent=cards().length+' cartas no baralho';if(b.dataset.t==='more')showAsk()});
+function shuffle(){deck=cards().sort(()=>Math.random()-.5);dpos=0}
+function drawPlay(){$('#board').innerHTML=boardSVG(started?pl:[])}
+$('#bStart').onclick=()=>{const n=+$('#g_p').value;pl=['#D83060','#3840C8','#3E7D23','#E8A040'].slice(0,n).map((c,i)=>({c,pos:0,n:'Grupo '+(i+1)}));turn=0;started=true;shuffle();$('#log').innerHTML='';$('#drawn').innerHTML='';drawPlay();$('#turn').textContent=`Vez do ${pl[0].n}`;$('#turn').style.color=pl[0].c};
+$('#bRoll').onclick=()=>{if(!started){$('#bStart').click()}const p=pl[turn],d=$('#die');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');const v=1+Math.floor(Math.random()*6);d.textContent=v;
+ p.pos=Math.min(G.n-1,p.pos+v);drawPlay();$('#drawn').innerHTML='';let msg=`${p.n} tirou ${v} e foi para a casa ${p.pos+1}`+(casa(p.pos)?` (${casa(p.pos)})`:'')+'.';
+ if(special(p.pos)&&cards().length){if(dpos>=deck.length)shuffle();const c=deck[dpos++];$('#drawn').append(h('div',{class:'bigcard',style:`--c:${col(c.t)}`},h('b',{},c.t),h('p',{},c.x)));msg+=` Carta: ${c.x}`}
+ if(p.pos===G.n-1)msg+=` ${p.n} chegou: ${G.b}!`;$('#log').prepend(h('li',{},msg));
+ if(pl.every(x=>x.pos===G.n-1)){$('#turn').textContent='Todos os grupos chegaram. Fim da partida!';return}
+ do{turn=(turn+1)%pl.length}while(pl[turn].pos===G.n-1);$('#turn').textContent=`Vez do ${pl[turn].n}`;$('#turn').style.color=pl[turn].c};
+$('#bDraw').onclick=()=>{if(!deck.length||dpos>=deck.length)shuffle();if(!deck.length){toast('Escreva as cartas primeiro.');return}const c=deck[dpos++];const e=$('#dcard');e.className='bigcard';e.style.setProperty('--c',col(c.t));e.innerHTML='';e.append(h('b',{},c.t),h('p',{},c.x));$('#left').textContent=`${deck.length-dpos} cartas restantes`};
+$('#bShuf').onclick=()=>{shuffle();$('#left').textContent=deck.length+' cartas, embaralhadas';toast('Baralho embaralhado.')};
+$('#bPdf').onclick=()=>{const C=cards();let cs='';C.forEach((c,i)=>{if(i%8===0)cs+=`${i?'</div>':''}<div class="sheet pb">`;cs+=`<div class="pc" style="border-color:${col(c.t)}"><div class="ph" style="background:${col(c.t)}">${esc(c.t)}</div><p>${esc(c.x)}</p><div class="pf">${esc(G.t)}</div></div>`});if(C.length)cs+='</div>';
+ pdf(G.t||'Jogo',`<style>.sheet{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0}.pc{height:8.6cm;border:3px solid;outline:1px dashed #999;outline-offset:3px;margin:3px;overflow:hidden;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ph{color:#fff;font-weight:700;text-transform:uppercase;padding:6px 8px;font-size:11pt}.pc p{padding:4px 8px;font-size:12pt;margin:0}.pf{position:absolute;bottom:4px;left:8px;font-size:8pt;color:#666}.board{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><div class="board">${boardSVG()}</div>${cs}<div class="pb"><h1>${esc(G.t)}</h1><p><b>Objetivo:</b> ${esc(G.o)}</p><h2>Regras</h2><ol>${G.r.split('\n').filter(Boolean).map(r=>`<li>${esc(r)}</li>`).join('')}</ol><h2>Material</h2><p>Tabuleiro, ${C.length} cartas, um dado e um peão por grupo (sementes, tampinhas ou botões).</p><h2>Créditos</h2><p>${esc(G.cr)}</p></div>`,true)};
+const ASK=()=>`Contexto: ${G.o||'[descreva a turma e o objetivo do jogo, sem nomes nem dados pessoais]'}\nTarefa: gere 20 cartas para o jogo de tabuleiro “${G.t||'[nome]'}”.\nFormato: uma carta por linha, exatamente assim: tipo | texto da carta. Use só os tipos desenhar, contar, decidir, perguntar e mover. Cada carta com no máximo 25 palavras.\nLimites: não invente dados numéricos nem referências; se não tiver certeza de uma informação, escreva “conferir”. Não use nomes de pessoas reais.\nAntes de gerar, liste as suposições que fez e pergunte o que faltar.\nExemplos do formato:\n${cards().slice(0,3).map(c=>c.t+' | '+c.x).join('\n')}`;
+const ASKG=()=>`Crie uma página interativa (HTML em um único arquivo) com o jogo de tabuleiro “${G.t}”.\nObjetivo do jogo: ${G.o}\n`+(casas().length?`Conteúdo das casas, na ordem: ${casas().join(', ')}\n`:'')+`Tabuleiro: caminho com ${G.n} casas, da casa “${G.a}” até a casa “${G.b}”; uma casa com estrela a cada ${G.k} casas; ao parar na estrela, a pessoa tira uma carta.\nCartas (tipo | texto):\n${G.cards}\nRegras:\n${G.r}\nA página deve ter: dado, peões para até 4 grupos, cartas que aparecem na tela, botões grandes, uso por teclado, texto alternativo no tabuleiro e uma versão para imprimir (tabuleiro em A4 deitada e cartas com linhas de corte).\nNão acrescente regras, informações ou imagens de pessoas que não estejam aqui. Ao final, liste o que você acrescentou ou supôs, para eu conferir.`;
+function copyT(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(m)).catch(()=>{download('pedido.txt',t);toast('O pedido foi baixado como arquivo de texto.')})}
+const NAO='Não acrescente regras, informações ou imagens de pessoas que não estejam aqui. Não use nomes de pessoas. Ao final, liste o que você acrescentou ou supôs, para eu conferir.';
+const BASE=()=>`Jogo: “${G.t}”. Objetivo: ${G.o}\n`+(casas().length?`Conteúdo das casas, na ordem:\n${casas().join('\n')}\n`:'')+`Cartas (tipo | texto):\n${G.cards}\nRegras:\n${G.r}\n`;
+const ASKV={game:()=>ASKG(),
+ manip:()=>`Crie uma página interativa (HTML em um único arquivo) a partir do conteúdo deste jogo.\n${BASE()}A página mostra uma casa por vez. A criança pode mudar uma parte do conteúdo (por exemplo, trocar uma letra da palavra), vê o resultado e ouve a palavra em voz alta (síntese de voz do navegador). Se a palavra nova estiver na lista do jogo, a página mostra a casa correspondente; se não estiver, pergunta: “essa palavra existe?”, sem dar nota. Botões grandes, uso por teclado, alto contraste e texto alternativo.\n${NAO}`,
+ deck:()=>`Crie uma página (HTML em um único arquivo) com o baralho deste jogo para projetar na sala.\n${BASE()}Uma carta por vez, em letras grandes, com a cor do tipo de carta, botão para ler a carta em voz alta, botão para embaralhar e contador de cartas. Uso por teclado (barra de espaço tira a carta).\n${NAO}`,
+ editor:()=>`Crie uma página simples (HTML em um único arquivo) para acrescentar casas e cartas a este jogo.\n${BASE()}A pessoa digita uma casa ou uma carta nova, vê a lista atualizada e baixa um arquivo de texto no formato “tipo | texto”, que pode ser colado na Oficina do jogo. Nada é enviado pela internet. Avise se o texto parecer conter nome ou dado pessoal de estudante.\n${NAO}`,
+ scratch:()=>`Descreva, bloco a bloco, um projeto em Scratch com este jogo, para que eu monte com a turma.\n${BASE()}Indique os atores, os cenários, as variáveis e os scripts de cada ator, usando os nomes dos blocos do Scratch em português. Comece por uma versão simples (andar no tabuleiro com o dado) e depois sugira uma ampliação (mostrar as cartas). Não gere arquivos: só a descrição, em passos curtos.\n${NAO}`};
+function showAsk(){$('#askprev').textContent=ASKV[$('#g_v').value]()}
+$('#g_v').onchange=showAsk;$('#bAskV').onclick=()=>copyT(ASKV[$('#g_v').value](),'Pedido copiado. Cole na ferramenta de IA e confira tudo o que vier.');
+$('#bFloor').onclick=()=>{let b='<style>.fc{height:26cm;display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid '+G.c+';border-radius:24px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}.fc .n{font:700 40pt Arial;color:'+G.c+'}.fc .w{font:700 110pt Arial;line-height:1.1;word-break:break-word}.fc .s{font-size:90pt;color:#E8A040}.fc .t{font:16pt Arial;color:#555;margin-top:20px}</style>';
+ for(let i=0;i<G.n;i++){const end=i===0||i===G.n-1,w=end?(i===0?G.a:G.b):casa(i);b+=`<div class="fc pb"><div class="n">${i+1}</div>${special(i)?'<div class="s">★</div>':''}<div class="w">${esc(w||'')}</div><div class="t">${esc(G.t)}</div></div>`}
+ pdf((G.t||'Jogo')+' - casas para o chão',b)};
+$('#bAsk').onclick=()=>copyT(ASK(),'Pedido de cartas copiado. Cole na ferramenta de IA e, depois, cole as cartas que vierem aqui.');
+$('#bAskGame').onclick=()=>copyT(ASKG(),'Pedido do jogo completo copiado. Confira tudo o que vier antes de usar com a turma.');
+$('#bDemo').onclick=()=>{G=JSON.parse(JSON.stringify(LU));started=false;syncIn();upd();toast('Jogo da Lúcia (exemplo fictício).')};
+$('#bNew').onclick=()=>{G=JSON.parse(JSON.stringify(BL));started=false;syncIn();upd()};
+$('#bSave').onclick=()=>saveJSON('oficina_do_jogo.json',G);$('#bLoad').onclick=()=>loadJSON(o=>{if(!('cards' in o)){toast('Arquivo de outro jogo.');return}G=Object.assign({h:''},o);started=false;syncIn();upd()});
+syncIn();upd();
+</script></body></html>

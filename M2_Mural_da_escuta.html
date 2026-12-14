@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mural da escuta</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.card h2{margin:0 0 8px;font-size:20px}.mut{color:var(--mut);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:70px}
+.note{width:180px;min-height:96px;padding:10px;border:0;border-radius:4px;font:inherit;font-size:15px;text-align:left;cursor:grab;box-shadow:2px 4px 0 #0002;position:relative}
+.note:nth-child(4n+1){transform:rotate(-1.5deg)}.note:nth-child(4n+2){transform:rotate(1deg)}.note:nth-child(4n+3){transform:rotate(-.5deg)}
+.note[aria-pressed=true]{outline:4px solid var(--ind)}.note .star{position:absolute;right:4px;bottom:2px;font-size:20px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}@media(max-width:900px){.cols4{grid-template-columns:1fr 1fr}}
+.col{border-radius:16px;padding:10px;min-height:200px;border:3px dashed transparent}.col.over{border-color:var(--ind)}
+.col h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:center}.col h3 button{font-size:13px;padding:2px 8px}
+.col .note{width:100%;transform:none}
+.wheel{width:220px;height:220px;border-radius:50%;position:relative;transition:transform 1.6s cubic-bezier(.2,.8,.2,1);border:6px solid var(--tx)}
+.wheel span{position:absolute;left:50%;top:50%;transform-origin:0 0;font-weight:700;font-size:14px;color:#fff}
+.pin{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid var(--tx);margin:0 auto -8px;position:relative;z-index:2}
+.exp{display:grid;grid-template-columns:240px 1fr;gap:18px}@media(max-width:800px){.exp{grid-template-columns:1fr}}
+.sent{font-size:19px;background:var(--bg);border-radius:12px;padding:12px;margin:8px 0}.sent input{width:auto;min-width:220px;display:inline-block}
+.tests label{display:block;margin:4px 0}.seal{display:inline-block;border:4px solid #3E7D23;color:#3E7D23;border-radius:50%;padding:18px 10px;font-weight:800;transform:rotate(-10deg);animation:pop .4s}@keyframes pop{from{transform:scale(2) rotate(-10deg);opacity:0}}
+.explist li{margin:6px 0;background:var(--bg3);border-radius:10px;padding:8px}
+</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="6" width="15" height="13" rx="2" fill="#F2C230"/><rect x="21" y="6" width="15" height="13" rx="2" fill="#D83060"/><rect x="4" y="22" width="15" height="13" rx="2" fill="#409898"/><rect x="21" y="22" width="15" height="13" rx="2" fill="#E8A040"/></svg></div><div><h1>Mural da escuta</h1><p>Módulo 2 · das falas da turma às expectativas de aprendizagem</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>Este é o mural de uma conversa com a turma da professora Lúcia (fictícia) sobre palavras que mudam quando se troca uma letra. Você também pode escrever notas da sua própria turma.</p>
+<ol><li><b>Organize as notas</b> nas quatro colunas. Arraste, ou selecione a nota e clique na coluna. Não há resposta certa: a mesma fala pode caber em mais de um lugar.</li>
+<li><b>Marque com uma estrela</b> a nota que mais chamou a sua atenção.</li>
+<li><b>Da nota à expectativa:</b> gire a roleta de verbos (ou escolha um), complete a frase e passe pelo teste do observável.</li>
+<li>Baixe as expectativas com a origem de cada uma.</li></ol></details>
+
+<div class="row" style="margin:6px 0 12px"><button id="bAdd">+ Nota da minha turma</button><button id="bSave">Salvar arquivo</button><button id="bLoad">Abrir arquivo</button></div>
+<section class="card"><h2>Notas soltas</h2><div id="pool" class="pool" data-col="-1"></div></section>
+<div class="cols4" id="cols"></div>
+<section class="card" id="exp" style="margin-top:16px"></section>
+
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const COLS=[['O que já sabem','#F2C230','#23253A'],['O que imaginam','#E8A040','#23253A'],['O que perguntam','#D83060','#fff'],['O que querem fazer','#409898','#fff']];
+const NOTES=['“Se trocar o P de pato, vira gato!”','“Se tirar o P de pato fica ato?”','“Gato e rato rimam.”','“Minha avó fala ‘mainha’.”','“Dá para trocar uma letra do meu nome?”','“Bola e bala são quase iguais.”','“Eu ainda não sei ler, mas sei o desenho.”','“Lá em casa a gente fala amarelinha, não macaca.”','“Por que ‘gapo’ não é palavra?”','“A gente podia trazer palavras de casa.”'];
+const VERBS=['explicar','desenhar','comparar','classificar','construir','contar','justificar','representar'];
+let S={notes:NOTES.map((t,i)=>({id:i,t,col:-1,star:false})),sel:null,exps:[],verb:'',obj:'',como:''};
+const colEls=[];
+function render(){const pool=$('#pool');pool.innerHTML='';const c=$('#cols');c.innerHTML='';
+ COLS.forEach(([n,bg,fg],ci)=>{const el=h('div',{class:'col',style:`background:${bg}22`,'data-col':ci},h('h3',{},h('span',{},n),S.sel!==null?h('button',{on:{click:()=>place(S.sel,ci)}},'colocar aqui'):null));dropz(el,ci);c.append(el)});
+ dropz(pool,-1);
+ S.notes.forEach(n=>{const col=n.col<0?['#FFF6D6','#23253A']:[COLS[n.col][1],COLS[n.col][2]];const b=h('button',{class:'note',draggable:'true','aria-pressed':S.sel===n.id?'true':'false',style:`background:${col[0]};color:${col[1]}`,on:{click:()=>{S.sel=S.sel===n.id?null:n.id;render()},dblclick:()=>{n.star=!n.star;render()},dragstart:e=>e.dataTransfer.setData('text/plain',n.id)}},n.t,h('span',{class:'star','aria-label':n.star?'com estrela':''},n.star?'★':''));
+  (n.col<0?pool:$$('.col',c)[n.col]).append(b)});
+ if(S.sel!==null){const n=S.notes.find(x=>x.id===S.sel);pool.prepend(h('div',{class:'row',style:'width:100%'},h('b',{},'Nota selecionada.'),h('button',{on:{click:()=>{n.star=!n.star;render();if(n.star)toast('Estrela marcada. Agora, leve essa nota até uma expectativa.')}}},n.star?'Tirar a estrela':'Marcar com estrela'),n.col>=0?h('button',{on:{click:()=>place(n.id,-1)}},'Devolver às notas soltas'):null))}
+ exp()}
+function dropz(el,ci){el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});el.addEventListener('dragleave',()=>el.classList.remove('over'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');place(+e.dataTransfer.getData('text/plain'),ci)})}
+function place(id,ci){const n=S.notes.find(x=>x.id===id);n.col=ci;S.sel=null;render();const left=S.notes.filter(x=>x.col<0).length;if(!left&&ci>=0)toast('Todas as notas no mural. Marque uma com estrela (selecione e clique em “Marcar com estrela”).')}
+function exp(){const E=$('#exp');E.innerHTML='';const star=S.notes.filter(n=>n.star);E.append(h('h2',{},'Da nota à expectativa'));
+ if(!star.length){E.append(h('p',{class:'mut'},'Marque uma nota com estrela para começar. Uma pergunta da turma costuma render uma boa expectativa.'));list(E);return}
+ const nt=star[star.length-1];const wh=h('div',{class:'wheel',id:'wh',style:`background:conic-gradient(${VERBS.map((v,i)=>`${['#3840C8','#D83060','#E8A040','#2F7F7F','#6A3FB5','#3E7D23','#B0244F','#9A5B00'][i]} ${i*45}deg ${(i+1)*45}deg`).join(',')})`});
+ VERBS.forEach((v,i)=>wh.append(h('span',{style:`transform:rotate(${i*45+22.5-90}deg) translate(18px,-8px)`},v)));
+ const sent=h('div',{class:'sent'},h('b',{id:'vb'},S.verb?S.verb.charAt(0).toUpperCase()+S.verb.slice(1):'(verbo)'),' ',inp('obj','o quê? (ex.: uma letra de uma palavra e a palavra nova que se formou)'),' ',inp('como','como isso aparece? (ex.: em um desenho ou em voz alta, durante o jogo)'));
+ const tests=h('div',{class:'tests'},h('b',{},'Teste do observável'),...['Dá para ver ou ouvir isso acontecendo na aula?','Cabe no tempo e no recurso que eu tenho?','Sei de onde essa expectativa vem (a nota com estrela)?'].map((t,i)=>{const c=h('input',{type:'checkbox',id:'t'+i});c.onchange=chk;return h('label',{},c,' ',t)}));
+ E.append(h('p',{},'Nota de origem: ',h('b',{},nt.t)),h('div',{class:'exp'},h('div',{},h('div',{class:'pin'}),wh,h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'pk',on:{click:spin}},'Girar a roleta'),h('select',{'aria-label':'Escolher verbo',on:{change:e=>{S.verb=e.target.value;$('#vb').textContent=S.verb.charAt(0).toUpperCase()+S.verb.slice(1)}}},h('option',{value:''},'ou escolha'),...VERBS.map(v=>h('option',{value:v,selected:S.verb===v},v))))),h('div',{},sent,tests,h('div',{id:'seal'}),h('button',{class:'p',on:{click:()=>addExp(nt)}},'Guardar expectativa'))));list(E)}
+function inp(k,ph){const i=h('input',{type:'text',placeholder:ph,'aria-label':ph});i.value=S[k];i.oninput=()=>S[k]=i.value;return i}
+function chk(){const ok=$$('.tests input').every(c=>c.checked);$('#seal').innerHTML='';if(ok&&S.verb&&S.obj)$('#seal').append(h('div',{class:'seal'},'OBSERVÁVEL'))}
+function spin(){const k=Math.floor(Math.random()*8),w=$('#wh');const rot=1440+(360-(k*45+22.5));w.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{S.verb=VERBS[k];$('#vb').textContent=S.verb.charAt(0).toUpperCase()+S.verb.slice(1);toast('Verbo sorteado: '+S.verb);w.style.transition='none';w.style.transform=`rotate(${rot%360}deg)`;void w.offsetWidth;w.style.transition=''},1650)}
+function addExp(nt){if(!S.verb||!S.obj.trim()){toast('Falta o verbo ou o “o quê”.');return}S.exps.push({t:`${S.verb.charAt(0).toUpperCase()+S.verb.slice(1)} ${S.obj.trim()}${S.como.trim()?', '+S.como.trim():''}.`,o:nt.t});S.verb='';S.obj='';S.como='';render();toast('Expectativa guardada.')}
+function list(E){if(!S.exps.length)return;E.append(h('h3',{},'Minhas expectativas'),h('ol',{class:'explist'},...S.exps.map(x=>h('li',{},h('b',{},x.t),h('div',{class:'mut'},'Origem: '+x.o)))),h('div',{class:'row'},h('button',{on:{click:()=>download('expectativas.txt',S.exps.map((x,i)=>`${i+1}. ${x.t}\n   Origem: ${x.o}`).join('\n'))}},'Baixar (.txt)'),h('button',{class:'p',on:{click:()=>pdf('Expectativas de aprendizagem',`<h1>Expectativas de aprendizagem</h1><table><tr><th>Expectativa</th><th>Origem (fala da turma)</th></tr>${S.exps.map(x=>`<tr><td>${esc(x.t)}</td><td>${esc(x.o)}</td></tr>`).join('')}</table><h2>Mural</h2>${COLS.map(([n],ci)=>`<p><b>${n}:</b> ${S.notes.filter(z=>z.col===ci).map(z=>esc(z.t)).join(' · ')||'(vazio)'}</p>`).join('')}`)}},'Salvar em PDF')))}
+$('#bAdd').onclick=()=>{const id=Date.now();S.notes.push({id,t:'',col:-1,star:false});render();const b=$$('#pool .note').pop();const ta=h('textarea',{'aria-label':'Texto da nota',placeholder:'Escreva uma fala da sua turma (sem nomes).'});b.replaceWith(ta);ta.focus();ta.onblur=()=>{const n=S.notes.find(x=>x.id===id);if(ta.value.trim()){n.t='“'+ta.value.trim().replace(/^“|”$/g,'')+'”'}else S.notes=S.notes.filter(x=>x.id!==id);render()}};
+$('#bSave').onclick=()=>saveJSON('mural_da_escuta.json',S);$('#bLoad').onclick=()=>loadJSON(o=>{if(!o.notes){toast('Arquivo de outro jogo.');return}S=o;render()});
+render();
+</script></body></html>

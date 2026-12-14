@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baralho de princípios</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.m1{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}@media(max-width:900px){.m1{grid-template-columns:1fr}}.card h2{margin:0 0 6px;font-size:20px}.mut{color:var(--mut);font-size:15px}
+.base{display:flex;flex-wrap:wrap;gap:8px}.bc{width:150px;min-height:92px;border-radius:12px;padding:8px;color:#fff;font-weight:700;font-size:14px;text-align:left;border:0;cursor:pointer;box-shadow:0 3px 0 #0002;transition:transform .15s}
+.bc:hover{transform:translateY(-3px) rotate(-1deg)}.bc.in{opacity:.35}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pc{border-radius:16px;padding:12px;color:#fff;position:relative;box-shadow:0 4px 0 #0002;animation:deal .35s ease}@keyframes deal{from{transform:translateY(-20px) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.pc label{font-size:13px;display:block;margin-top:6px;opacity:.95}.pc textarea{min-height:50px;font-size:15px;border:0}
+.pc .x{position:absolute;right:6px;top:6px;background:#fff;color:var(--tx);border:0;padding:0 8px;font-size:14px}
+.pc .cols{display:flex;gap:4px;margin-top:6px}.pc .cols button{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid #fff}
+.empty{color:var(--mut);padding:30px;text-align:center;border:3px dashed #c9cdee;border-radius:14px}
+.rc{width:170px;height:110px;border-radius:14px;background:var(--tx);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-weight:700;cursor:pointer;border:0;font-size:15px}
+.rc[aria-pressed=true]{background:var(--yel);color:var(--tx)}
+.res{display:grid;grid-template-columns:1fr 280px;gap:16px;margin-top:12px}@media(max-width:900px){.res{grid-template-columns:1fr}}
+.rdesc{background:var(--bg4);border-radius:14px;padding:12px}.vote{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:8px;margin:6px 0}
+.vote b{flex:1;font-size:15px}.vote button{padding:3px 9px;font-size:14px}.vote button[aria-pressed=true]{color:#fff}
+.vote .y[aria-pressed=true]{background:#3E7D23;border-color:#3E7D23}.vote .m[aria-pressed=true]{background:#9A5B00;border-color:#9A5B00}.vote .n[aria-pressed=true]{background:#B0244F;border-color:#B0244F}
+.thermo{height:24px;border-radius:12px;background:linear-gradient(90deg,#B0244F,#E8A040,#3E7D23);position:relative;margin:10px 0}.thermo i{position:absolute;top:-6px;width:8px;height:36px;background:var(--tx);border-radius:4px;transition:left .5s}
+</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="8" width="18" height="26" rx="3" fill="#E8A040" transform="rotate(-12 15 21)"/><rect x="14" y="6" width="18" height="26" rx="3" fill="#D83060" transform="rotate(8 23 19)"/></svg></div><div><h1>Baralho de princípios</h1><p>Módulo 1 · seus princípios em cartas, testados em recursos</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>Um princípio só ajuda quando vira pergunta. Neste jogo, você monta o seu <b>baralho de princípios</b> e testa o baralho em recursos de verdade.</p>
+<ol><li><b>Monte o baralho:</b> pegue até seis cartas do documento-base, reescreva cada uma com as suas palavras e ajuste a pergunta. Você também pode criar cartas novas ou usar as cinco <b>lentes do brincar</b> (LEGO Foundation: alegre, significativa, ativamente envolvente, iterativa e socialmente interativa), que ajudam a olhar o recurso sem virar lista de verificação.</li>
+<li><b>Rodada de teste:</b> vire um recurso da mesa (todos fictícios) e diga, carta por carta, se ele passa, passa em parte ou não passa.</li>
+<li>O termômetro mostra como o recurso se sai pelo seu baralho. Anote o que mudaria nele.</li>
+<li>No fim, imprima as suas cartas ou salve o arquivo para continuar depois.</li></ol></details>
+
+<div class="row" style="margin:6px 0 12px"><button id="bDemo">Ver o baralho da Lúcia</button><button id="bSave">Salvar arquivo</button><button id="bLoad">Abrir arquivo</button><button id="bPrint" class="p">Imprimir ou salvar em PDF</button></div>
+<div class="m1">
+ <section class="card"><h2>Cartas do documento-base e lentes do brincar</h2><p class="mut">Clique em uma carta para levá-la ao seu baralho.</p><div id="base" class="base"></div><button id="bNew" style="margin-top:8px">+ Criar carta nova</button></section>
+ <section class="card"><h2>Meu baralho <span id="cnt" class="chip"></span></h2><div id="deck" class="deck"></div></section>
+</div>
+<section class="card" style="margin-top:16px"><h2>Rodada de teste</h2><p class="mut">Vire um recurso e passe o seu baralho por ele.</p><div class="row" id="table"></div><div id="round"></div></section>
+
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const COLS=['#E8A040','#D83060','#3840C8','#2F7F7F','#3E7D23','#6A3FB5'];
+const BASE=[['Aprender criando','Os estudantes constroem algo com este recurso?'],['Partir do que importa para quem aprende','O recurso parte de algo que tem sentido para esta turma?'],['Aprender com pares','Há momentos em que os estudantes aprendem uns com os outros?'],['Pensar brincando','O recurso permite testar, errar e refazer?'],['Piso baixo, teto alto, paredes amplas','Todos conseguem começar? Quem quiser pode ir além?'],['Estudantes como autores','Em que momento os estudantes criam algo seu?'],['Diferentes formas de participar','Quem não lê, não enxerga ou não ouve consegue participar?'],['Saberes do território','Quem aparece como quem sabe e quem ensina?'],['Intencionalidade e lugar da IA','Sei explicar por que usei, ou não, IA nesta etapa?'],['Checagem e transparência','As informações foram conferidas? O uso de IA está declarado?'],['Privacidade','O recurso evita dados que identifiquem pessoas?'],['Aprender por conta própria','O que ajuda a pessoa a aprender por conta própria?'],['Lente do brincar: alegre','Há prazer, surpresa ou descoberta no uso do recurso?'],['Lente do brincar: significativa','O recurso liga o novo ao que a turma já conhece e aceita várias linguagens?'],['Lente do brincar: ativamente envolvente','A turma fica envolvida com o problema, e não só com as mãos ocupadas?'],['Lente do brincar: iterativa','É possível tentar de novo, rever e fazer novas perguntas?'],['Lente do brincar: socialmente interativa','Há negociação, explicação e divisão de papéis entre os estudantes?']];
+const REC=[{n:'Quiz no tablet',d:'Vinte questões de múltipla escolha sobre frações, com pontuação e ranking da turma no telão. Só avança quem acerta.'},{n:'Trilha das palavras que mudam',d:'Trilha de casas no chão do pátio: de uma casa para a seguinte muda uma letra (pato, gato, rato). As crianças avançam do jeito que preferem, tiram cartas de desafio e inventam casas com palavras trazidas de casa. Há uma versão na tela, com áudio.'},{n:'Ficha de leitura',d:'Texto de uma página sobre o ciclo da água, gerado por IA sem revisão, com cinco perguntas de copiar a resposta do texto.'},{n:'Oficina de sucata',d:'Em grupos, as crianças constroem brinquedos com sucata a partir de um desafio, apresentam para outra turma e contam o que mudariam.'}];
+let S={deck:[],votes:{},notes:{},cur:null};let uid=1;
+const LUCIA=[['As crianças também inventam o jogo.','Em que momento as crianças criam uma casa, uma palavra ou uma regra?',0],['As palavras vêm da turma e de casa.','As palavras do jogo fazem parte do que as crianças e as famílias falam?',3],['Todo mundo joga.','Quem ainda não lê consegue participar, com imagem, som ou gesto?',4],['O corpo também aprende.','Há momentos de mover-se, e alternativas para quem se move de outro jeito?',1],['Lente do brincar: iterativa','As crianças podem tentar de novo, mudar e inventar?',5]];
+function base(){const b=$('#base');b.innerHTML='';BASE.forEach(([p,q],i)=>{const inD=S.deck.some(c=>c.src===i);b.append(h('button',{class:'bc'+(inD?' in':''),style:`background:${COLS[i%6]}`,'aria-label':'Levar ao baralho: '+p,on:{click:()=>take(i)}},p))})}
+function take(i){if(S.deck.some(c=>c.src===i)){toast('Essa carta já está no seu baralho.');return}if(S.deck.length>=6){toast('Seu baralho tem seis cartas. Retire uma para trazer outra.');return}S.deck.push({id:uid++,src:i,p:BASE[i][0],q:BASE[i][1],c:i%6});draw();toast('Carta no baralho. Reescreva com as suas palavras.')}
+function draw(){base();const d=$('#deck');d.innerHTML='';$('#cnt').textContent=S.deck.length+' de 6';if(!S.deck.length)d.append(h('div',{class:'empty'},'Seu baralho está vazio. Escolha cartas ao lado ou crie uma.'));
+ S.deck.forEach(c=>{const p=h('textarea',{'aria-label':'Princípio'});p.value=c.p;p.oninput=()=>c.p=p.value;const q=h('textarea',{'aria-label':'Pergunta de revisão'});q.value=c.q;q.oninput=()=>c.q=q.value;
+  const cols=h('div',{class:'cols'});COLS.forEach((k,j)=>cols.append(h('button',{style:`background:${k}`,'aria-label':'Cor '+(j+1),on:{click:()=>{c.c=j;draw()}}})));
+  d.append(h('div',{class:'pc',style:`background:${COLS[c.c]}`},h('button',{class:'x','aria-label':'Retirar carta',on:{click:()=>{S.deck=S.deck.filter(x=>x!==c);draw()}}},'×'),h('label',{},'Princípio, com as minhas palavras'),p,h('label',{},'Pergunta de revisão'),q,cols))});if(S.cur!==null)round(S.cur)}
+$('#bNew').onclick=()=>{if(S.deck.length>=6){toast('Retire uma carta antes.');return}S.deck.push({id:uid++,src:-1,p:'',q:'',c:S.deck.length%6});draw();$$('#deck textarea').slice(-2)[0].focus()};
+function table(){const t=$('#table');t.innerHTML='';REC.forEach((r,i)=>t.append(h('button',{class:'rc','aria-pressed':S.cur===i?'true':'false',on:{click:()=>{S.cur=i;table();round(i)}}},S.cur===i?r.n:'? Virar recurso '+(i+1))))}
+function round(i){const r=REC[i],R=$('#round');R.innerHTML='';if(!S.deck.length){R.append(h('p',{class:'mut'},'Monte o baralho primeiro.'));return}
+ const left=h('div',{},h('div',{class:'rdesc'},h('b',{},r.n),h('p',{style:'margin:4px 0 0'},r.d)));
+ S.deck.forEach(c=>{const k=i+'_'+c.id,v=S.votes[k];const mk=(cls,val,t)=>h('button',{class:cls,'aria-pressed':v===val?'true':'false',on:{click:()=>{S.votes[k]=val;round(i)}}},t);
+  left.append(h('div',{class:'vote'},h('span',{style:`width:12px;height:36px;border-radius:6px;background:${COLS[c.c]}`}),h('b',{},c.q||c.p||'(carta sem texto)'),mk('y',2,'passa'),mk('m',1,'em parte'),mk('n',0,'não passa')))});
+ const vs=S.deck.map(c=>S.votes[i+'_'+c.id]).filter(x=>x!==undefined);const sc=vs.length?vs.reduce((a,b)=>a+b,0)/(2*vs.length):.5;
+ const note=h('textarea',{'aria-label':'O que você mudaria',placeholder:'O que você mudaria neste recurso para ele passar melhor no seu baralho?'});note.value=S.notes[i]||'';note.oninput=()=>S.notes[i]=note.value;
+ const right=h('div',{},h('b',{},'Termômetro do seu baralho'),h('div',{class:'thermo',role:'img','aria-label':`Resultado: ${Math.round(sc*100)}%`},h('i',{style:`left:calc(${sc*100}% - 4px)`})),
+  h('p',{class:'mut'},vs.length<S.deck.length?`Faltam ${S.deck.length-vs.length} carta(s).`:sc>.75?'Este recurso conversa bem com os seus princípios.':sc>.4?'Há pontos fortes e pontos a mexer.':'Pelos seus princípios, este recurso precisa de mudanças.'),note);
+ R.append(h('div',{class:'res'},left,right))}
+$('#bDemo').onclick=()=>{S.deck=LUCIA.map(([p,q,c])=>({id:uid++,src:-1,p,q,c}));draw();toast('Este é o baralho da Lúcia (exemplo fictício). Teste com a mesa abaixo.')};
+$('#bSave').onclick=()=>saveJSON('baralho_de_principios.json',S);
+$('#bLoad').onclick=()=>loadJSON(o=>{if(!o.deck){toast('Arquivo de outro jogo.');return}S=o;uid=Math.max(1,...S.deck.map(c=>c.id))+1;draw();table()});
+$('#bPrint').onclick=()=>{if(!S.deck.length){toast('Monte o baralho primeiro.');return}const cards=S.deck.map(c=>`<div class="c" style="border-color:${COLS[c.c]}"><div class="t" style="background:${COLS[c.c]}">${esc(c.p)}</div><p>${esc(c.q)}</p></div>`).join('');
+ const notes=REC.map((r,i)=>S.notes[i]?`<li><b>${esc(r.n)}:</b> ${esc(S.notes[i])}</li>`:'').join('');
+ pdf('Meu baralho de princípios',`<style>.w{display:flex;flex-wrap:wrap;gap:10px}.c{width:6.3cm;height:8.8cm;border:4px solid;border-radius:14px;overflow:hidden;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.t{color:#fff;font-weight:700;font-size:16pt;padding:10px;min-height:3cm}.c p{padding:0 10px;font-size:13pt}</style><h1>Meu baralho de princípios</h1><p>Recorte as cartas na linha. Use as perguntas para revisar qualquer recurso.</p><div class="w">${cards}</div>${notes?`<h2 class="pb">Anotações da rodada de teste</h2><ul>${notes}</ul>`:''}`)};
+draw();table();
+</script></body></html>

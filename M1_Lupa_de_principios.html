@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lupa de princípios</title>
+<style>
+:root{--ind:#3840C8;--ind-l:#E6E8F8;--ros:#D83060;--lar:#E8A040;--lar-l:#FCF0DD;--ver:#2F7E7E;--ver-l:#E3F1F1;--tx:#23253A}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,Arial,sans-serif;color:var(--tx);background:#fff}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:1.5rem;color:var(--ind);margin:.2em 0}h2{font-size:1.1rem;color:var(--ind)}
+.conv{background:var(--lar-l);border-left:6px solid var(--lar);padding:10px 14px;border-radius:8px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button,.btn,select,input[type=range]{font:inherit}
+button,.btn{background:var(--ind);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-block}
+button.sec{background:var(--ind-l);color:var(--ind);border:2px solid var(--ind)}
+:focus-visible{outline:4px solid var(--ros);outline-offset:2px}
+#stage{position:relative;display:inline-block;max-width:100%;border:3px solid var(--ver);border-radius:12px;overflow:hidden;cursor:none;touch-action:none;background:var(--ver-l);line-height:0}
+#stage img{max-width:100%;max-height:70vh;width:auto;height:auto;display:block}
+#lens{position:absolute;width:170px;height:170px;border-radius:50%;border:5px solid var(--ind);box-shadow:0 0 0 3px #fff,0 6px 18px rgba(35,37,58,.35);pointer-events:none;background-repeat:no-repeat;background-color:#fff;display:none}
+#lens::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border:2px solid var(--ros);border-radius:50%}
+#lens::before{content:"";position:absolute;right:-34px;bottom:-22px;width:12px;height:46px;background:var(--ind);border-radius:6px;transform:rotate(-45deg);transform-origin:top center;display:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--ros);color:#fff;border:3px solid #fff;font:700 .9rem system-ui;display:flex;align-items:center;justify-content:center;line-height:1;pointer-events:none}
+#form{display:none;border:2px solid var(--ind);background:var(--ind-l);border-radius:12px;padding:12px 16px;margin:12px 0}
+#form label{display:block;font-weight:700;margin:.5em 0 .2em}select,textarea{width:100%;padding:8px;border:2px solid var(--ver);border-radius:8px;background:#fff}
+#q{background:var(--ver-l);border-left:6px solid var(--ver);padding:8px 12px;border-radius:8px;margin:8px 0}
+ol#lista{padding-left:1.2em}ol#lista li{margin:.7em 0}.tag{font-weight:700;color:var(--ros)}
+.ajuda{font-size:.9rem;color:#444}
+</style></head><body><main>
+<h1>Lupa de princípios</h1>
+<p class="conv">Que tal olhar com calma para uma proposta de outra pessoa? Passe a lupa pelo jogo de exemplo e, quando um detalhe chamar a sua atenção, marque o ponto e pergunte: que princípio está por trás deste detalhe? Ou: que princípio está faltando aqui?</p>
+<div class="bar">
+<label for="zoom">Aumento: <span id="zv">3</span>×</label><input id="zoom" type="range" min="1.5" max="6" step="0.5" value="3">
+<label for="tam">Tamanho da lupa</label><input id="tam" type="range" min="110" max="260" step="10" value="170">
+</div>
+<p class="ajuda">Mouse ou dedo: mova sobre a imagem; clique ou toque para marcar um ponto. Teclado: Tab até a imagem, setas movem a lupa (Shift para passos maiores), + e − mudam o aumento, Enter marca o ponto. O que você escreve fica só no seu aparelho: nada é enviado.</p>
+<div id="stage" tabindex="0" role="application" aria-label="Imagem com lupa. Use as setas para mover a lupa e Enter para marcar um ponto."><img id="img" alt="Ilustração fictícia de um jogo de trilha"><div id="lens"></div></div>
+<div id="form" role="group" aria-label="Novo ponto">
+<h2 id="ft">Ponto</h2>
+<label for="pr">Que princípio este detalhe expressa (ou deveria expressar)?</label><select id="pr"></select>
+<div id="q"></div>
+<label for="nt">O que eu vejo aqui (ou o que falta)?</label><textarea id="nt" rows="3"></textarea>
+<p><button id="ok">Guardar ponto</button> <button class="sec" id="no">Cancelar</button></p></div>
+<h2>Meus pontos</h2><p id="vazio" class="ajuda">Nenhum ponto marcado ainda.</p><ol id="lista"></ol>
+<p><button class="sec" id="cp">Copiar como texto</button> <button class="sec" id="dl">Baixar (.txt)</button> <button class="sec" id="pdf">Salvar em PDF</button> <button class="sec" id="lm">Limpar pontos</button></p>
+<p class="ajuda">Protótipo de ODA do módulo 1 (trilha 6, IEC). A lista de princípios segue o documento-base (Anexo A). Sem coleta de dados.</p>
+</main>
+<script>
+const P=[["Aprender criando", "Os estudantes constroem algo com este recurso?"], ["Partir do que importa para quem aprende", "O recurso parte de algo que tem sentido para esta turma?"], ["Aprender com pares", "Há momentos em que os estudantes aprendem uns com os outros?"], ["Pensar brincando", "O recurso permite testar, errar e refazer?"], ["Piso baixo, teto alto, paredes amplas", "Todos conseguem começar? Quem quiser pode ir além? Há caminhos diferentes?"], ["Estudantes como autores", "Em que momento os estudantes criam algo seu com este recurso?"], ["Escolha", "O recurso abre espaço para escolha?"], ["Compartilhar e refletir", "Há momentos para mostrar o que foi feito e para pensar sobre o processo?"], ["Diferentes formas de participar", "Quem não lê, não enxerga, não ouve ou precisa de mais tempo consegue participar?"], ["Saberes do território e relações étnico-raciais", "Quem aparece como quem sabe e quem ensina neste recurso? De que território ele parte?"], ["Intencionalidade e lugar da IA", "Sei explicar por que usei, ou não, IA nesta etapa? O que foi decisão minha?"], ["Checagem, vieses e transparência", "As informações foram conferidas? Quem aparece nas imagens e em que papéis? O uso de IA está declarado?"], ["Matética: aprender como processo", "O recurso valoriza o processo de aprender, e não só o resultado?"], ["Privacidade e proteção de dados", "O recurso expõe alguém sem autorização?"], ["Uso consciente de recursos", "Existe um caminho sem internet ou sem IA? A escolha da ferramenta é justificada?"], ["Outro princípio (meu)", "Qual é a minha pergunta de revisão?"]];
+const $=id=>document.getElementById(id);
+const st=$('stage'),im=$('img'),ln=$('lens');
+let zoom=3,size=170,x=0,y=0,pins=[],pend=null;
+const exemplo='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460"><rect width="800" height="460" fill="#E3F1F1"/><rect x="40" y="60" width="720" height="350" rx="22" fill="#FCF0DD" stroke="#E8A040" stroke-width="4"/><path d="M90 340 C200 260 300 370 400 290 S600 260 700 340" fill="none" stroke="#98A0E0" stroke-width="26" stroke-linecap="round"/><g fill="#fff" stroke="#3840C8" stroke-width="3"><circle cx="150" cy="310" r="14"/><circle cx="210" cy="315" r="14"/><circle cx="270" cy="332" r="14"/><circle cx="330" cy="328" r="14"/><circle cx="520" cy="280" r="14"/><circle cx="580" cy="278" r="14"/></g><rect x="90" y="100" width="140" height="80" rx="6" fill="#fff" stroke="#E898B0" stroke-width="3"/><text x="102" y="130" font-size="16" font-family="Arial" fill="#23253A">O que mudou na rua</text><text x="102" y="152" font-size="16" font-family="Arial" fill="#23253A">da sua casa?</text><rect x="300" y="100" width="150" height="90" rx="4" fill="#fff" stroke="#409898" stroke-width="3"/><text x="312" y="128" font-size="15" font-family="Arial" fill="#23253A">Temas da turma:</text><text x="312" y="150" font-size="14" font-family="Arial" fill="#23253A">rio, feira, festa</text><rect x="520" y="100" width="200" height="70" rx="6" fill="#E898B0"/><text x="534" y="130" font-size="15" font-family="Arial" fill="#23253A">Feito à mão, sem IA</text><text x="30" y="445" font-size="13" font-family="Arial" fill="#555">Exemplo fictício e provisório</text></svg>`);
+P.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];$('pr').appendChild(o)});
+function setImg(src,alt){im.src=src;im.alt=alt;pins=[];render()}
+const loadEx=()=>setImg(exemplo,'Ilustração fictícia de um jogo de trilha com uma carta de pergunta, um cartaz de temas e um selo "Feito à mão, sem IA"');
+im.onload=()=>{x=im.clientWidth/2;y=im.clientHeight/2;showLens();render()};
+function showLens(){if(!im.src||!im.clientWidth)return;ln.style.display='block';ln.style.width=ln.style.height=size+'px';
+ const w=im.clientWidth,h=im.clientHeight;ln.style.left=(x-size/2)+'px';ln.style.top=(y-size/2)+'px';
+ ln.style.backgroundImage='url("'+im.src+'")';ln.style.backgroundSize=(w*zoom)+'px '+(h*zoom)+'px';
+ ln.style.backgroundPosition=(size/2-x*zoom)+'px '+(size/2-y*zoom)+'px'}
+function pos(e){const r=im.getBoundingClientRect();x=Math.max(0,Math.min(r.width,e.clientX-r.left));y=Math.max(0,Math.min(r.height,e.clientY-r.top));showLens()}
+st.addEventListener('pointermove',pos);
+st.addEventListener('pointerdown',e=>{pos(e);if(e.pointerType==='mouse')return;});
+st.addEventListener('click',e=>{pos(e);abre()});
+st.addEventListener('keydown',e=>{const s=e.shiftKey?40:10;
+ if(e.key==='ArrowLeft')x-=s;else if(e.key==='ArrowRight')x+=s;else if(e.key==='ArrowUp')y-=s;else if(e.key==='ArrowDown')y+=s;
+ else if(e.key==='+'||e.key==='=')zm(.5);else if(e.key==='-')zm(-.5);else if(e.key==='Enter'){abre();e.preventDefault();return}else return;
+ x=Math.max(0,Math.min(im.clientWidth,x));y=Math.max(0,Math.min(im.clientHeight,y));showLens();e.preventDefault()});
+function zm(d){zoom=Math.max(1.5,Math.min(6,zoom+d));$('zoom').value=zoom;$('zv').textContent=zoom;showLens()}
+$('zoom').oninput=e=>{zoom=+e.target.value;$('zv').textContent=zoom;showLens()};
+$('tam').oninput=e=>{size=+e.target.value;showLens()};
+function abre(){if(!im.src)return;pend={x:x/im.clientWidth,y:y/im.clientHeight};$('ft').textContent='Ponto '+(pins.length+1);$('nt').value='';$('pr').selectedIndex=0;q();$('form').style.display='block';$('pr').focus();$('form').scrollIntoView({block:'nearest'})}
+function q(){$('q').innerHTML='<span class="tag">Pergunta de revisão:</span> '+esc(P[$('pr').value][1])}
+$('pr').onchange=q;
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+$('no').onclick=()=>{$('form').style.display='none';st.focus()};
+$('ok').onclick=()=>{pins.push({...pend,p:+$('pr').value,n:$('nt').value.trim()});$('form').style.display='none';render();st.focus()};
+function render(){st.querySelectorAll('.pin').forEach(n=>n.remove());
+ pins.forEach((p,i)=>{const d=document.createElement('div');d.className='pin';d.textContent=i+1;d.style.left=(p.x*im.clientWidth)+'px';d.style.top=(p.y*im.clientHeight)+'px';d.setAttribute('aria-hidden','true');st.appendChild(d)});
+ $('vazio').style.display=pins.length?'none':'block';
+ $('lista').innerHTML=pins.map((p,i)=>`<li><strong>Ponto ${i+1}: ${esc(P[p.p][0])}.</strong><br><span class="tag">Pergunta:</span> ${esc(P[p.p][1])}<br><span class="tag">O que vejo ou falta:</span> ${esc(p.n||'(sem anotação)')} <button class="sec" data-r="${i}">Remover</button></li>`).join('');
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{pins.splice(+b.dataset.r,1);render()})}
+function txt(){return 'Lupa de princípios\n\n'+pins.map((p,i)=>`Ponto ${i+1}: ${P[p.p][0]}\nPergunta de revisão: ${P[p.p][1]}\nO que vejo ou falta: ${p.n||'(sem anotação)'}\n`).join('\n')}
+$('cp').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(txt()).then(()=>{$('cp').textContent='Copiado';setTimeout(()=>$('cp').textContent='Copiar como texto',1500)});
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt()],{type:'text/plain'}));a.download='lupa-de-principios.txt';a.click()};
+$('lm').onclick=()=>{pins=[];render()};
+addEventListener('resize',()=>{render();showLens()});
+
+
+loadEx();
+$('pdf').onclick=()=>{const it=[...document.querySelectorAll('#lista li')].map(li=>'<li>'+li.innerHTML+'</li>').join('');if(!it)return;
+const f=document.createElement('iframe');f.style.position='fixed';f.style.width='0';f.style.height='0';f.style.border='0';document.body.append(f);
+f.srcdoc='<!DOCTYPE html><html lang=pt-BR><head><meta charset=utf-8><title>Lupa de princípios</title><style>body{font-family:Arial;padding:24px;color:#23253A}li{margin:10px 0}button{display:none}</style></head><body><h1>Lupa de princípios: meus pontos</h1><ol>'+it+'</ol></body></html>';
+f.onload=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),2000)}};
+</script></body></html>

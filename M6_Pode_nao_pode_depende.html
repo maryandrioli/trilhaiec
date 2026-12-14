@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pode, não pode, depende</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sw{max-width:640px;margin:0 auto;text-align:center}.deck{position:relative;height:300px}
+.sc{position:absolute;inset:0;background:#fff;border-radius:22px;border:3px solid #6A3FB5;padding:26px;display:flex;flex-direction:column;justify-content:center;font-size:20px;box-shadow:0 8px 0 #6A3FB533;touch-action:none;cursor:grab;transition:transform .35s,opacity .35s}
+.sc .n{font-size:14px;color:var(--mut);margin-bottom:8px}.sc.back{transform:translateY(10px) scale(.96);opacity:.6;z-index:0}.sc.top{z-index:2}
+.btns{justify-content:center;margin:14px 0}.fbk{text-align:left;border-radius:14px;padding:12px;min-height:20px}.fbk.ok{background:#e4f3dc}.fbk.no{background:#fbe1ea}.fbk.mid{background:var(--bg4)}</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="30" rx="4" fill="#6A3FB5" transform="rotate(10 20 20)"/><path d="M4 20l5-4v8zM36 20l-5-4v8z" fill="#23253A"/></svg></div><div><h1>Pode, não pode, depende</h1><p>Módulo 6 · decisões rápidas sobre uso, adaptação e publicação</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>Chegam situações sobre usar, adaptar e publicar recursos. Para cada carta, decida: <b>pode</b> (deslize ou clique para a direita), <b>não pode</b> (para a esquerda) ou <b>depende</b> (para cima). Também funciona com as setas do teclado.</p><p>A carta vira e explica. No <b>modo desafio</b> (opcional), há 20 segundos por carta e pontos.</p></details>
+<div class="row" style="margin:6px 0 12px"><label class="chip"><input type="checkbox" id="chal"> Modo desafio</label><span class="chip" id="info"></span></div>
+<div class="sw"><div class="deck" id="deck"></div><div class="row btns"><button id="bN" class="pk">← Não pode</button><button id="bD">↑ Depende</button><button id="bP" class="tl">Pode →</button></div><div id="fb" class="fbk" aria-live="polite"></div><div id="end"></div></div>
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const C=[['Usar no meu jogo uma imagem de personagem de desenho animado famoso, só na minha turma, sem publicar.','d','Para uso interno e educativo, há quem entenda como permitido em alguns casos, mas não é garantido. Ao publicar, não pode. O caminho seguro é criar personagens próprios.'],
+['Adaptar um recurso com licença CC BY 4.0 e publicar a minha versão, dando crédito.','p','A CC BY permite adaptar e publicar, inclusive comercialmente, desde que haja crédito e a indicação das mudanças.'],
+['Vender em uma plataforma um recurso adaptado de um material com licença CC BY-NC.','n','O NC (não comercial) proíbe uso comercial. Vender não pode, nem na versão adaptada.'],
+['Publicar a foto da turma apresentando o jogo, com os rostos visíveis.','d','Depende de autorização das famílias, de acordo com a escola e com a legislação de proteção de dados de crianças. Sem autorização, não pode. Uma alternativa é fotografar só o material.'],
+['Usar a história contada por uma moradora antiga do bairro em um jogo publicado.','d','Depende da autorização dela e do crédito. Saberes da comunidade não são “domínio público” só porque são orais.'],
+['Traduzir para Libras um vídeo com licença CC BY-ND e publicar a tradução.','n','O ND (sem derivações) não permite publicar versões modificadas, e uma tradução é uma derivação. Vale pedir autorização à autoria.'],
+['Publicar como meu um texto gerado por IA, sem mudanças e sem declarar o uso.','n','A trilha propõe sempre declarar o uso de IA. Além disso, a proteção autoral de conteúdo gerado sem contribuição humana é um debate em aberto.'],
+['Imprimir e distribuir gratuitamente na escola um material com licença CC BY-NC-SA.','p','Distribuir sem fins comerciais, com crédito e mantendo a mesma licença, está dentro do que a licença permite.'],
+['Colocar no recurso a lista de chamada usada para formar os grupos.','n','Nomes de estudantes não vão para materiais publicados. Retire antes de publicar.'],
+['Usar uma música famosa como trilha do vídeo do meu recurso, publicado no YouTube.','n','Músicas protegidas exigem licença. Há bancos de músicas com licenças abertas que podem ser usados com crédito.']];
+const NM={p:'Pode',n:'Não pode',d:'Depende'};let i=0,pts=0,ok=0,tm=null,sec=20,busy=false;
+function draw(){const d=$('#deck');d.innerHTML='';if(i>=C.length){end();return}[i+1,i].forEach(k=>{if(k>=C.length)return;const c=h('div',{class:'sc '+(k===i?'top':'back'),tabindex:k===i?'0':'-1'},h('div',{class:'n'},`Carta ${k+1} de ${C.length}`),C[k][0]);if(k===i)drag(c);d.append(c)});$('#info').textContent=($('#chal').checked?`Pontos: ${pts} · ${sec} s`:`Carta ${i+1} de ${C.length}`);timer()}
+function drag(c){let x0=0,y0=0,dx=0,dy=0,on=false;c.onpointerdown=e=>{on=true;x0=e.clientX;y0=e.clientY;c.setPointerCapture(e.pointerId);c.style.transition='none'};c.onpointermove=e=>{if(!on)return;dx=e.clientX-x0;dy=e.clientY-y0;c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/14}deg)`};
+ c.onpointerup=()=>{on=false;c.style.transition='';if(dx>90)ans('p');else if(dx<-90)ans('n');else if(dy<-80)ans('d');else c.style.transform='';dx=dy=0}}
+function ans(v){if(busy||i>=C.length)return;busy=true;clearInterval(tm);const c=$('.sc.top');const t={p:'translateX(140%) rotate(20deg)',n:'translateX(-140%) rotate(-20deg)',d:'translateY(-140%)'}[v||'d'];if(c){c.style.transform=t;c.style.opacity=0}
+ const right=C[i][1];const f=$('#fb');const good=v===right;if(good){ok++;pts+=10+($('#chal').checked?sec:0)}f.className='fbk '+(good?'ok':right==='d'||v==='d'?'mid':'no');f.innerHTML='';f.append(h('b',{},v?(good?'Isso: ':`Você escolheu “${NM[v]}”. `)+NM[right]+'. ':'Tempo esgotado. Resposta: '+NM[right]+'. '),C[i][2]);
+ setTimeout(()=>{i++;busy=false;draw()},500)}
+function timer(){clearInterval(tm);if(!$('#chal').checked||i>=C.length)return;sec=20;tm=setInterval(()=>{sec--;$('#info').textContent=`Pontos: ${pts} · ${sec} s`;if(sec<=0)ans(null)},1000)}
+function end(){clearInterval(tm);$('#deck').innerHTML='';$('#end').innerHTML='';$('#end').append(h('div',{},h('h2',{},`${ok} de ${C.length} decisões coincidiram com a orientação.`),$('#chal').checked?h('p',{},`Pontos: ${pts}`):null,h('p',{},'Repare quantas cartas dependem de autorização, crédito ou contexto: é para isso que serve a ficha de publicação.'),h('button',{on:{click:()=>{i=0;pts=0;ok=0;$('#end').innerHTML='';$('#fb').innerHTML='';draw()}}},'Jogar de novo')))}
+$('#bP').onclick=()=>ans('p');$('#bN').onclick=()=>ans('n');$('#bD').onclick=()=>ans('d');
+addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')ans('p');if(e.key==='ArrowLeft')ans('n');if(e.key==='ArrowUp'){e.preventDefault();ans('d')}});
+$('#chal').onchange=()=>{pts=0;draw()};draw();
+</script></body></html>

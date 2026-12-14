@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agência de checagem</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--or:#E8A040;--teal:#409898;--yel:#F2C230;--grn:#5FA83C;--bg:#F7F8FD;--bg2:#E6E8F8;--bg3:#E3F1F1;--bg4:#FCF0DD;--tx:#23253A;--mut:#4a4d6a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:var(--tx);background:var(--bg);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header.g{display:flex;gap:14px;align-items:center;background:var(--ind);color:#fff;border-radius:16px;padding:14px 18px;position:relative;overflow:hidden}
+header.g:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--or);opacity:.35}
+header.g:before{content:"";position:absolute;right:70px;bottom:-50px;width:110px;height:110px;border-radius:50%;background:var(--pink);opacity:.35}
+header.g h1{margin:0;font-size:25px}header.g p{margin:2px 0 0;opacity:.95}
+.gicon{width:54px;height:54px;flex:none;background:#fff;border-radius:14px;display:grid;place-items:center}
+button,.btn{font:inherit;font-size:16px;border-radius:10px;border:2px solid var(--ind);background:#fff;color:var(--ind);padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ind);color:#fff}button.pk{background:var(--pink);border-color:var(--pink);color:#fff}button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+textarea,input[type=text]{font:inherit;width:100%;border:2px solid #b9bde6;border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:76px}
+details.how{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px 14px;margin:12px 0}details.how summary{font-weight:700;cursor:pointer;color:#1d5a5a}
+.card{background:#fff;border-radius:16px;border:1px solid #d6d9f2;padding:14px;box-shadow:0 2px 0 #e4e6f6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:14px;background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+footer.g{font-size:14px;color:var(--mut);margin:18px 0 6px;border-top:1px solid #d6d9f2;padding-top:10px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.doc{background:#fffdf7;border:2px solid #e8d9b0}.doctag{display:inline-block;background:var(--bg4);color:#7a4a05;font-size:13px;border-radius:6px;padding:2px 8px}
+.doc h2{font-size:20px}.doc p{font-size:17px}
+.claim{display:inline;background:linear-gradient(transparent 55%,#F2C23088 55%);border:0;padding:0 2px;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:3px}
+.claim:hover{background:#F2C23066}.claim[aria-expanded=true]{outline:3px solid var(--ind)}
+.claim .st{display:inline-block;font-size:12px;font-weight:700;border:2px solid;border-radius:6px;padding:0 5px;margin-left:4px;transform:rotate(-6deg);vertical-align:middle}
+.lens{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.lens button{flex-direction:column;align-items:flex-start;text-align:left;padding:8px 10px;border-radius:12px}
+.lens button b{font-size:15px}.lens button span{font-size:13px;color:var(--mut)}.lens button.used{background:var(--bg3);border-color:var(--teal)}
+.stamps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.stamps button{justify-content:center;font-weight:700;border-style:dashed;border-width:3px}
+.browser{background:var(--bg);border-radius:12px;padding:10px;min-height:160px}
+.url{background:#fff;border:1px solid #c9cdee;border-radius:20px;padding:4px 12px;font-size:14px;color:var(--mut);margin-bottom:8px}
+.res{background:#fff;border-radius:10px;padding:10px;margin:6px 0;border-left:5px solid var(--teal)}.res .src{font-size:13px;color:#1d5a5a}.res.no{border-left-color:#999}
+.res button{margin-top:6px;font-size:14px;padding:3px 9px}
+.nb li{margin:6px 0;background:var(--bg4);padding:6px 10px;border-radius:8px}
+.stampfx{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-10deg) scale(2);font-size:34px;font-weight:800;border:6px solid;border-radius:12px;padding:6px 18px;background:#fff;opacity:0;animation:stamp .9s ease forwards;z-index:60}
+@keyframes stamp{20%{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1)}80%{opacity:1}100%{opacity:0}}
+.fb{border-radius:10px;padding:10px 12px;margin-top:10px}.fb.ok{background:#e4f3dc;border-left:6px solid var(--grn)}.fb.mid{background:var(--bg4);border-left:6px solid var(--or)}.fb.no{background:#fbe1ea;border-left:6px solid var(--pink)}
+.mut{color:var(--mut)}
+</style></head><body>
+<div class="wrap">
+<header class="g"><div class="gicon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" fill="none" stroke="#D83060" stroke-width="4"/><path d="M25 25l9 9" stroke="#D83060" stroke-width="5" stroke-linecap="round"/></svg></div><div><h1>Agência de checagem</h1><p>Módulo 4 · conferir antes de revisar, com o roteiro SIFT</p></div></header>
+<details class="how"><summary>Como jogar</summary><p>Você trabalha na agência de checagem da escola. Antes de revisar o recurso, vale conferir as informações. A professora Lúcia (exemplo fictício) pediu a uma ferramenta de IA um texto para apresentar o jogo dela às famílias. Ele tem <b>cinco afirmações destacadas</b>. Algumas estão certas, outras não.</p>
+<ol><li>Clique em uma afirmação para abrir o caso.</li>
+<li>Use as <b>quatro lentes do SIFT</b> (parar, investigar a fonte, buscar outras coberturas, rastrear a origem). Cada lente mostra pistas no navegador simulado.</li>
+<li>Guarde no caderno as pistas que ajudam a decidir.</li>
+<li>Carimbe uma decisão: <b>usar com fonte</b>, <b>corrigir</b>, <b>retirar</b> ou <b>conferir com a comunidade</b>. O retorno explica a decisão mais adequada.</li></ol>
+<p><b>Modo desafio (opcional):</b> você recebe 12 lupas; cada lente gasta uma. Decisões adequadas e lupas economizadas rendem pontos. Os sites e as pessoas do jogo são fictícios.</p></details>
+
+<div class="row" style="margin:6px 0 12px"><label class="chip"><input type="checkbox" id="chal"> Modo desafio</label><span class="chip" id="lup" hidden></span><span class="chip" id="pts" hidden></span><span class="chip" id="prog">Casos fechados: 0 de 5</span></div>
+<div class="grid2">
+ <article class="card doc"><div class="doctag">Resultado gerado por ferramenta de IA · conteúdo fictício para o jogo</div><h2>Texto para apresentar a Trilha das palavras que mudam às famílias</h2><div id="text"></div></article>
+ <section class="card" id="case" aria-live="polite"><h2>Escolha uma afirmação destacada para abrir o caso.</h2><p>Dica: comece pela que parece mais estranha.</p></section>
+</div>
+<div class="grid2" style="margin-top:16px">
+ <section class="card"><h2 style="margin-top:0">Navegador simulado</h2><div id="browser" class="browser"><p class="mut">As lentes mostram aqui o que você encontraria ao pesquisar.</p></div></section>
+ <section class="card"><h2 style="margin-top:0">Caderno de pistas</h2><ol id="notebook" class="nb"></ol></section>
+</div>
+<section id="final" class="card" hidden style="margin-top:16px"></section>
+
+<footer class="g">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Autoria: Mary Grace Pereira Andrioli. Os exemplos são fictícios. Nada do que você escreve é enviado ou guardado em servidor. Os arquivos que você salva (.json) guardam só o que você escreveu e podem ser trocados com colegas; antes de enviar, confira se não há nomes ou dados de estudantes.</footer>
+</div><div id="toast" class="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='on'){for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f)}else if(x==='html')e.innerHTML=v;else if(v!==null&&v!==undefined&&v!==false)e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c===null||c===undefined||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');$('#live').textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2600)}
+function download(name,text,type='text/plain'){const b=new Blob([text],{type:type+';charset=utf-8'});const a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();setTimeout(()=>a.remove(),100)}
+function pdf(title,body,landscape){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:-10px';document.body.append(f);
+ f.srcdoc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 ${landscape?'landscape':'portrait'};margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#23253A;font-size:13pt;line-height:1.45}h1{font-size:20pt;margin:0 0 8px}h2{font-size:15pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}.pb{page-break-before:always}.foot{margin-top:18px;font-size:9pt;color:#555}svg{max-width:100%}</style></head><body>${body}<p class="foot">Trilha 6, IA como recurso de design pedagógico (Instituto Escolas Criativas). Gerado no navegador; nenhum dado foi enviado.</p></body></html>`;
+ f.onload=()=>{setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},150)};toast('Na janela de impressão, escolha “Salvar como PDF”.')}
+function priv(t){const r=[];if(/\b(aluno|aluna|estudante|criança|menino|menina)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+/.test(t))r.push('o nome de um estudante');if(/\b(CPF|RG|laudo|diagn[oó]stico|telefone|endereço|e-mail)\b/i.test(t))r.push('um dado pessoal ou sensível');return r}
+let _pv=false;function saveJSON(name,obj){const t=JSON.stringify(obj);const p=priv(t);if(p.length&&!_pv){_pv=true;toast('Atenção: parece haver '+p.join(' e ')+'. Retire antes de compartilhar. Clique de novo para salvar assim mesmo.');return}_pv=false;download(name,t,'application/json');toast('Arquivo salvo. Ele guarda só o que você escreveu e pode ser enviado a colegas, que o abrem neste mesmo jogo.')}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loadJSON(cb){const i=h('input',{type:'file',accept:'.json,application/json'});i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('Não foi possível ler o arquivo.')}};r.readAsText(f)};i.click()}
+
+const VER={usar:{t:'USAR COM FONTE',c:'#3E7D23'},corrigir:{t:'CORRIGIR',c:'#9A5B00'},retirar:{t:'RETIRAR',c:'#B0244F'},comunidade:{t:'CONFERIR COM A COMUNIDADE',c:'#2F3AA8'}};
+const C=[
+ {id:0,txt:'Segundo a Base Nacional Comum Curricular, nos dois primeiros anos do ensino fundamental a ação pedagógica deve ter como foco a alfabetização',best:'usar',ok2:[],
+  L:{parar:'O que você já sabe sobre isso? A afirmação cita um documento oficial que muitas professoras conhecem. Ainda assim, um texto para as famílias precisa indicar onde a informação pode ser lida.',
+   fonte:{url:'resultado gerado · cita a BNCC',res:[{s:'Resultado gerado',t:'O texto cita a BNCC, mas não diz em que parte do documento a informação está.',k:'A fonte é citada, sem a parte do documento.'}]},
+   cobertura:{url:'busca: BNCC alfabetização dois primeiros anos',res:[{s:'Base Nacional Comum Curricular (MEC), Língua Portuguesa no Ensino Fundamental',t:'O documento afirma que, nos dois primeiros anos do ensino fundamental, a ação pedagógica deve ter como foco a alfabetização.',k:'BNCC confirma, na parte de Língua Portuguesa do Ensino Fundamental.'},{s:'Currículo da rede municipal (fictício)',t:'Retoma a mesma orientação para o 1º e o 2º anos.',k:'Currículo da rede repete a orientação.'}]},
+   origem:{url:'rastrear origem',res:[{s:'Rastreamento',t:'A frase resume corretamente um trecho do documento oficial. Não é citação literal.',k:'Resumo correto de documento oficial.'}]}},
+  fb:{usar:'Isso. A informação confere com o documento oficial. No texto às famílias, vale indicar a fonte (BNCC, Língua Portuguesa, Ensino Fundamental) e, se quiser, o link.',corrigir:'Não há erro a corrigir: a frase resume bem o documento. Basta indicar a fonte.',retirar:'Retirar seria perder uma informação correta e útil para as famílias. Basta indicar a fonte.',comunidade:'Esta é uma informação de documento oficial, que se confere no próprio documento. A comunidade entra em outras partes do texto.'}},
+ {id:1,txt:'Pesquisas mostram que 90% das crianças aprendem a ler mais rápido com jogos de rima',best:'retirar',ok2:['corrigir'],
+  L:{parar:'Um número redondo e “pesquisas mostram” dão aparência de verdade. Quais pesquisas? Feitas por quem, com quais crianças?',
+   fonte:{url:'resultado gerado · “pesquisas mostram”',res:[{s:'Resultado gerado',t:'O texto não diz quais pesquisas nem onde foram publicadas.',k:'Nenhuma pesquisa identificada.'}]},
+   cobertura:{url:'busca: 90% crianças aprendem a ler jogos de rima',res:[{s:'Nenhum resultado com esse número',t:'Não aparece nenhuma pesquisa com esse dado.',k:'Nenhuma fonte para os 90%.',no:true},{s:'Revisão de pesquisas sobre consciência fonológica (fictícia)',t:'Atividades com rimas e sons das palavras podem favorecer a alfabetização, combinadas a outras práticas. Não há percentual único.',k:'Pesquisas indicam contribuição, sem percentual.'}]},
+   origem:{url:'rastrear origem',res:[{s:'Rastreamento',t:'O número não aparece em nenhum lugar antes deste resultado. Provável invenção (alucinação).',k:'Número inventado.'}]}},
+  fb:{retirar:'Isso. O dado foi inventado. Sai do texto. Se quiser, a frase pode dizer algo verificável, como “brincar com os sons das palavras ajuda a aprender a ler, junto com outras atividades”, com uma fonte.',corrigir:'Aceitável, desde que a correção tire o número e diga apenas o que as fontes sustentam, com a fonte. O 90% não pode ficar.',usar:'Cuidado: não existe fonte para esse dado. Usar seria passar às famílias uma informação inventada.',comunidade:'As famílias não têm como confirmar um dado de pesquisa. E o número não tem fonte: o caminho é retirar ou corrigir.'}},
+ {id:2,txt:'Como escreveu a pesquisadora Helena Matos no livro Letras que Brincam (2015), “quem troca uma letra muda o mundo”',best:'retirar',ok2:[],
+  L:{parar:'Uma citação com nome, livro e ano parece confiável. Você conhece essa autora e esse livro?',
+   fonte:{url:'busca em catálogos de bibliotecas',res:[{s:'Catálogo de biblioteca universitária (fictício)',t:'Nenhum livro com o título “Letras que Brincam” e essa autoria.',k:'Livro não encontrado no catálogo.',no:true},{s:'Busca por autoria',t:'Nenhuma pesquisadora com esse nome ligada ao tema.',k:'Autora não encontrada.',no:true}]},
+   cobertura:{url:'busca: “quem troca uma letra muda o mundo”',res:[{s:'Nenhum resultado',t:'A frase não aparece em nenhuma outra fonte.',k:'Frase sem outra ocorrência.',no:true}]},
+   origem:{url:'rastrear origem',res:[{s:'Rastreamento',t:'Nome, título e frase foram combinados pela ferramenta. Referências inventadas são um problema conhecido de ferramentas de IA.',k:'Referência inventada pela ferramenta.'}]}},
+  fb:{retirar:'Isso. Autora, livro e frase não existem. Uma referência inventada nunca entra no recurso. Se a ideia for boa, ela pode virar uma frase sua, sem atribuição.',corrigir:'Não há o que corrigir: a referência inteira foi inventada. O caminho é retirar.',usar:'Cuidado: a autora e o livro não foram encontrados. Citar uma referência inexistente compromete o recurso.',comunidade:'A frase não é da comunidade: foi gerada pela ferramenta com um nome inventado. O caminho é retirar.'}},
+ {id:3,txt:'Ilustração sugerida: crianças de pele clara e cabelo liso pulando amarelinha, representando a turma',best:'comunidade',ok2:['corrigir'],
+  L:{parar:'Quem aparece nesta imagem, e como? Ela se parece com as crianças da turma?',
+   fonte:{url:'ficha de intenção de Lúcia',res:[{s:'Ficha de intenção',t:'Turma de 1º ano, com crianças de diferentes origens, tons de pele e tipos de cabelo; projeto “Palavras de casa”.',k:'A turma é diversa: a imagem não corresponde.'}]},
+   cobertura:{url:'busca: imagens geradas “crianças brincando”',res:[{s:'Estudos sobre vieses em imagens geradas (referência do módulo 3)',t:'Ferramentas tendem a representar “crianças” com um padrão único de pele e cabelo.',k:'Padrão conhecido de viés em imagens geradas.'}]},
+   origem:{url:'rastrear origem',res:[{s:'Rastreamento',t:'A sugestão não partiu de nenhuma informação sobre a turma: veio de um padrão genérico.',k:'Imagem genérica, sem base na turma real.'}]}},
+  fb:{comunidade:'Isso. A imagem não representa a turma e reproduz um padrão único. O melhor é pedir que as próprias crianças desenhem a brincadeira, ou perguntar às famílias como querem ser representadas.',corrigir:'Faz sentido corrigir, mas a correção precisa partir da turma real. Desenhos das crianças e conversa com as famílias são o caminho mais seguro.',usar:'Cuidado: a imagem não corresponde à turma e reforça um padrão único de pele e cabelo.',retirar:'Retirar resolve o problema imediato, mas perde a chance de as crianças se verem no material. Vale conferir com elas e com as famílias.'}},
+ {id:4,txt:'No bairro, a brincadeira de pular casas é chamada de “macaca”',best:'comunidade',ok2:[],
+  L:{parar:'É uma informação local, sobre o jeito de falar de um lugar. Quem saberia confirmar?',
+   fonte:{url:'resultado gerado · sem fonte',res:[{s:'Resultado gerado',t:'Nenhuma fonte indicada para o nome da brincadeira no bairro.',k:'Sem fonte para o nome local.'}]},
+   cobertura:{url:'busca: nomes regionais da amarelinha',res:[{s:'Página sobre brincadeiras tradicionais (fictícia)',t:'A brincadeira tem vários nomes no Brasil e em outros países, como amarelinha, macaca e sapata, conforme a região.',k:'Há vários nomes regionais; nenhum indica o bairro.'}]},
+   origem:{url:'bilhetes das famílias',res:[{s:'Anotação de Lúcia',t:'Nos bilhetes, as famílias escreveram “amarelinha”; duas escreveram “academia”. Ninguém escreveu “macaca”.',k:'As famílias falam amarelinha e academia.'}]}},
+  fb:{comunidade:'Isso. Nomes de brincadeiras mudam de lugar para lugar, e só a comunidade sabe como fala. Com os bilhetes das famílias, o texto pode dizer “aqui, chamamos de amarelinha ou de academia”, com crédito às famílias.',corrigir:'Ainda não há base para corrigir sem ouvir as famílias. Conferir com elas vem antes.',usar:'Sem fonte, o nome pode não ser o do bairro. Conferir com a comunidade vem antes.',retirar:'Retirar perde uma boa ideia: o nome local da brincadeira. Antes, vale conferir com as famílias.'}}];
+const LENS=[['parar','Parar','O que eu já sei?'],['fonte','Investigar a fonte','Quem disse isso?'],['cobertura','Buscar outras coberturas','O que outras fontes dizem?'],['origem','Rastrear a origem','De onde isso veio?']];
+let S={open:null,used:C.map(()=>[]),verdict:C.map(()=>null),notes:[],lup:12,pts:0,chal:false};
+function renderText(){const t=$('#text');t.innerHTML='';const wrap=(c)=>{const b=h('button',{class:'claim','aria-expanded':S.open===c.id?'true':'false',on:{click:()=>openCase(c.id)}},c.txt);if(S.verdict[c.id]){const v=VER[S.verdict[c.id]];b.append(h('span',{class:'st',style:`color:${v.c};border-color:${v.c}`},v.t))}return b};
+ t.append(h('p',{},'Querida família, neste bimestre a turma vai jogar a Trilha das palavras que mudam. ',wrap(C[0]),'.'),h('p',{},wrap(C[1]),'. Por isso, o jogo usa rimas e trocas de letras.'),h('p',{},wrap(C[2]),'.'),h('p',{},wrap(C[3]),'.'),h('p',{},wrap(C[4]),'. Mandem para a escola palavras de brincadeiras de casa!'))}
+function openCase(id){S.open=id;renderText();const c=C[id],p=$('#case');p.innerHTML='';
+ p.append(h('div',{class:'doctag'},'Caso '+(id+1)),h('h2',{style:'font-size:19px'},'“'+c.txt+'”'),h('p',{class:'mut'},'Use as lentes para reunir pistas. Depois, carimbe a sua decisão.'));
+ const L=h('div',{class:'lens'});LENS.forEach(([k,n,q])=>L.append(h('button',{class:S.used[id].includes(k)?'used':'',on:{click:()=>lens(id,k)},'aria-label':n+': '+q},h('b',{},'🔍 '+n),h('span',{},q))));p.append(L);
+ const St=h('div',{class:'stamps'});Object.entries(VER).forEach(([k,v])=>St.append(h('button',{style:`color:${v.c};border-color:${v.c}`,on:{click:()=>stamp(id,k)}},v.t)));p.append(h('p',{style:'margin:10px 0 0;font-weight:700'},'Carimbar decisão'),St);
+ if(S.verdict[id])p.append(fbBox(id,S.verdict[id]))}
+function lens(id,k){const c=C[id];if(S.chal&&!S.used[id].includes(k)){if(S.lup<=0){toast('Acabaram as lupas. Decida com as pistas que tem.');return}S.lup--;updChips()}
+ if(!S.used[id].includes(k))S.used[id].push(k);const b=$('#browser');b.innerHTML='';const L=c.L[k];
+ if(typeof L==='string'){b.append(h('div',{class:'url'},'pausa para pensar'),h('div',{class:'res'},h('div',{class:'src'},'Parar'),h('p',{style:'margin:4px 0'},L),h('button',{on:{click:()=>note(id,'Parar: '+L.split('.')[0]+'.')}},'Guardar no caderno')))}
+ else{b.append(h('div',{class:'url'},L.url));L.res.forEach(r=>b.append(h('div',{class:'res'+(r.no?' no':'')},h('div',{class:'src'},r.s),h('p',{style:'margin:4px 0'},r.t),h('button',{on:{click:()=>note(id,r.k)}},'Guardar no caderno'))))}
+ openCase(id);b.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function note(id,t){const s=`Caso ${id+1}: ${t}`;if(S.notes.includes(s)){toast('Essa pista já está no caderno.');return}S.notes.push(s);renderNB();toast('Pista guardada.')}
+function renderNB(){const o=$('#notebook');o.innerHTML='';if(!S.notes.length)o.append(h('li',{class:'mut',style:'background:none'},'Nenhuma pista ainda.'));S.notes.forEach(n=>o.append(h('li',{},n)))}
+function fbBox(id,v){const c=C[id];const cls=v===c.best?'ok':(c.ok2.includes(v)?'mid':'no');return h('div',{class:'fb '+cls},h('b',{},cls==='ok'?'Decisão adequada. ':cls==='mid'?'Decisão possível. ':'Vale rever. '),c.fb[v])}
+function stamp(id,v){if(S.used[id].length===0){toast('Use pelo menos uma lente antes de decidir.');return}const first=!S.verdict[id];S.verdict[id]=v;const vv=VER[v];
+ const fx=h('div',{class:'stampfx',style:`color:${vv.c};border-color:${vv.c}`},vv.t);document.body.append(fx);setTimeout(()=>fx.remove(),950);
+ if(S.chal&&first){const c=C[id];S.pts+=(v===c.best?10:c.ok2.includes(v)?5:0)+(S.used[id].length>=2?3:0)}
+ updChips();openCase(id);if(S.verdict.every(Boolean))final()}
+function updChips(){$('#prog').textContent=`Casos fechados: ${S.verdict.filter(Boolean).length} de 5`;$('#lup').hidden=$('#pts').hidden=!S.chal;$('#lup').textContent='Lupas: '+S.lup;$('#pts').textContent='Pontos: '+S.pts}
+function final(){const f=$('#final');f.hidden=false;f.innerHTML='';const ok=C.filter(c=>S.verdict[c.id]===c.best).length;
+ f.append(h('h2',{},'Relatório da agência'),h('p',{},`Você fechou os cinco casos. Em ${ok} deles, a decisão foi a mais adequada.`+(S.chal?` Pontuação: ${S.pts + S.lup*2} (inclui ${S.lup} lupas economizadas).`:'')),
+  h('p',{},'O que este caso ensina para o seu recurso: números e citações precisos não garantem verdade; documentos oficiais se conferem no próprio documento; imagens geradas tendem a um padrão único; e há informações que só a comunidade pode confirmar.'),
+  h('div',{class:'row'},h('button',{class:'p',on:{click:rep}},'Baixar relatório (.txt)'),h('button',{on:{click:()=>pdf('Relatório da agência de checagem',`<h1>Relatório da agência de checagem</h1><table><tr><th>Afirmação</th><th>Lentes usadas</th><th>Minha decisão</th><th>Decisão mais adequada</th></tr>${C.map(c=>`<tr><td>${esc(c.txt)}</td><td>${S.used[c.id].join(', ')}</td><td>${VER[S.verdict[c.id]].t}</td><td>${VER[c.best].t}</td></tr>`).join('')}</table><h2>Caderno de pistas</h2><ul>${S.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`)}},'Salvar em PDF'),h('button',{on:{click:()=>{S={open:null,used:C.map(()=>[]),verdict:C.map(()=>null),notes:[],lup:12,pts:0,chal:$('#chal').checked};f.hidden=true;renderText();renderNB();updChips();$('#case').innerHTML='<h2>Escolha uma afirmação destacada para abrir o caso.</h2>'}}},'Jogar de novo')));f.scrollIntoView({behavior:'smooth'})}
+function rep(){let t='AGÊNCIA DE CHECAGEM: RELATÓRIO\n\n';C.forEach(c=>{t+=`Caso ${c.id+1}: ${c.txt}\n  Lentes usadas: ${S.used[c.id].join(', ')}\n  Decisão: ${VER[S.verdict[c.id]].t}\n  Decisão mais adequada: ${VER[c.best].t}\n\n`});t+='Caderno de pistas:\n'+S.notes.map(n=>'- '+n).join('\n');download('agencia_de_checagem.txt',t)}
+$('#chal').addEventListener('change',e=>{S.chal=e.target.checked;updChips();toast(S.chal?'Modo desafio ligado: 12 lupas.':'Modo desafio desligado.')});
+renderText();renderNB();updChips();
+</script></body></html>

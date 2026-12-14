@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galeria Pedagógica da Escola Girassol (modelo)</title><style>
+:root{--ind:#3840C8;--pink:#D83060;--org:#E8A040;--teal:#409898;--ink:#23253A;--bg:#F7F8FD;--line:#D9DCF0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header.top{background:#fff;border-bottom:1px solid var(--line)}.w{max-width:1000px;margin:0 auto;padding:16px}
+h1{margin:0;color:var(--ind);font-size:1.7rem}h2{color:var(--ind);font-size:1.3rem;margin:26px 0 8px}
+nav a{margin-right:14px;color:var(--ind);font-weight:600}
+.lead{color:#4a4d68;margin:6px 0 0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+input,select{font:inherit;padding:9px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
+input[type=search]{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:150px;object-fit:cover;background:#E6E8F8}
+.card .b{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}.card h3{margin:0;font-size:1.1rem}
+.meta{font-size:.9rem;color:#4a4d68}.chip{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 9px;border-radius:99px;background:#E6E8F8;color:var(--ind);margin:2px 4px 2px 0}
+.chip.ia{background:#FCF0DD;color:#7a4a00}
+a.btn{display:inline-block;margin-top:auto;border:2px solid var(--ind);color:var(--ind);border-radius:10px;padding:8px 14px;text-decoration:none;font-weight:600;text-align:center}
+a.btn:hover{background:#E6E8F8}.btn.p{background:var(--ind);color:#fff}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.box{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:12px;padding:14px;margin:10px 0}
+.crit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:14px 0;font-size:.9rem;color:#4a4d68}
+.aviso{background:#FCF0DD;border-radius:10px;padding:8px 12px;font-size:.92rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<!--
+  GALERIA PEDAGÓGICA (MODELO PREENCHIDO)
+  Para usar: edite apenas o bloco CONFIG logo abaixo do final da página (em <script>).
+  Troque os textos marcados com "SUBSTITUIR" e cole o link da sua planilha publicada (csvUrl).
+  Veja o guia (Guia_da_Galeria_Pedagogica.docx) para o passo a passo.
+-->
+<header class="top"><div class="w"><h1 id="t"></h1><p class="lead" id="sub"></p>
+<nav aria-label="Seções"><a href="#projetos">Projetos</a> <a href="#enviar">Enviar</a> <a href="#avaliar">Avaliar</a></nav></div></header>
+<main class="w"><p id="desc"></p>
+<p class="aviso" role="note">Modelo preenchido com projetos fictícios, para você ver como a galeria fica.</p>
+<p id="erro" role="alert" class="aviso" style="display:none"></p>
+<section id="projetos" aria-labelledby="hp"><h2 id="hp">Projetos</h2>
+<div class="bar"><input type="search" id="q" placeholder="Buscar por título, descrição ou autoria" aria-label="Buscar projetos"><select id="fa" aria-label="Filtrar por área"><option value="">Todas as áreas</option></select><select id="ft" aria-label="Filtrar por tipo de produto"><option value="">Todos os tipos</option></select></div>
+<p id="cnt" aria-live="polite" class="meta"></p><div class="grid" id="grid"></div></section>
+<section id="enviar"><h2>Envie o seu projeto</h2><div class="box"><p id="enviarTxt"></p><a class="btn p" id="enviarLink" href="#">Abrir o formulário de envio</a></div></section>
+<section id="avaliar"><h2>Avalie os projetos</h2><p id="avTxt"></p><div class="crit" id="crit"></div><p><a class="btn" id="avLink" href="#">Abrir o formulário de avaliação</a></p></section>
+</main><div class="w"><footer id="rod"></footer></div>
+<script>const CONFIG={"titulo": "Galeria Pedagógica da Escola Girassol (modelo)", "subtitulo": "Escola fictícia · Projetos de 2026", "descricao": "Esta galeria reúne projetos de professoras, professores e estudantes da escola fictícia Girassol. Cada projeto aparece com autoria, licença e, quando houve, declaração de uso de IA.", "csvUrl": "", "jsonUrl": "", "exigirAprovacao": true, "campos": {"titulo": "Título do projeto", "descricao": "Descrição curta", "autoria": "Autoria", "turma": "Turma ou grupo", "area": "Área ou componente", "tipo": "Tipo de produto", "link": "Link do projeto", "imagem": "Link de uma imagem", "licenca": "Licença", "ia": "Houve uso de IA", "iadet": "Se houve", "autorizacao": "Autorização de publicação", "aprovado": "Aprovado pela equipe"}, "formEnvio": "", "formAvaliacao": "", "enviarTexto": "Para enviar um projeto, preencha o formulário. Só são publicados os projetos com autorização de quem os produziu e, quando há estudantes, de suas famílias.", "avaliarTexto": "Depois de explorar os projetos, você pode avaliá-los com base nos critérios abaixo.", "criterios": [["Clareza", "O que o projeto propõe está claro para quem chega pela primeira vez?"], ["Convite à participação", "O projeto convida outras pessoas a usar, adaptar ou responder?"], ["Inclusão e diversidade", "Há cuidado com acesso, representação e diferentes formas de participar?"], ["Aplicabilidade", "Dá para usar em outros contextos?"], ["Percurso visível", "O projeto mostra como foi feito, inclusive o uso de IA, quando houve?"]], "rodape": "Escola Girassol (fictícia). Materiais publicados com autorização de quem os produziu."};
+const EXEMPLOS="Carimbo de data/hora,Título do projeto,Descrição curta,Autoria (como quer ser identificada),Turma ou grupo,Área ou componente,Tipo de produto,Link do projeto,Link de uma imagem (opcional),Licença,Houve uso de IA?,Se houve: ferramenta e finalidade,Autorização de publicação,Aprovado pela equipe\r\n14/03/2026 10:21,Mapa sonoro do bairro,\"Gravações de sons da rua, da feira e da escola, organizadas em um mapa para ouvir.\",Grupo Escuta,7º ano A,Língua Portuguesa,Material digital,https://exemplo.org/mapa-sonoro,,CC BY 4.0,Não,,Concordo com a publicação,Sim\r\n15/03/2026 14:02,Jogo da licença,Cartas para decidir o que pode e o que depende ao usar obras de outras pessoas.,Professora Helena (exemplo fictício),Formação de professores,Cultura digital,Jogo,https://exemplo.org/jogo-licenca,,CC BY-SA 4.0,Sim,Ferramenta de IA para sugerir casos; os casos foram revisados e reescritos por mim.,Concordo com a publicação,Sim\r\n16/03/2026 09:40,Receitas da turma,E-book com receitas e memórias de família escritas pelos estudantes.,Turma 5º B,5º ano B,Linguagens,E-book,https://exemplo.org/receitas,,CC BY-NC 4.0,Não,,Concordo com a publicação,Sim\r\n17/03/2026 16:15,Horta com sensores,Projeto de ciências com uma horta e leitura de umidade feita com materiais simples.,Grupo Raízes,8º ano,Ciências,Projeto,https://exemplo.org/horta,,CC BY 4.0,Sim,Ferramenta de IA para explicar um erro no código; testei e corrigi o código com a turma.,Concordo com a publicação,Sim\r\n18/03/2026 11:05,Projeto sem autorização,\"Este registro não deve aparecer na galeria, porque não há autorização.\",Exemplo,—,—,Projeto,https://exemplo.org/x,,—,Não,,Não concordo,Não\r\n";
+document.getElementById('t').textContent=CONFIG.titulo;document.getElementById('sub').textContent=CONFIG.subtitulo;document.getElementById('desc').textContent=CONFIG.descricao;
+document.getElementById('enviarTxt').textContent=CONFIG.enviarTexto;
+const el0=document.getElementById('enviarLink');if(/^https?:/.test(CONFIG.formEnvio))el0.href=CONFIG.formEnvio;else{el0.removeAttribute('href');el0.setAttribute('aria-disabled','true');el0.textContent='Cole o link do formulário em CONFIG.formEnvio'}
+document.getElementById('avTxt').textContent=CONFIG.avaliarTexto;
+CONFIG.criterios.forEach(x=>{const d=document.createElement('div');d.className='box';const s=document.createElement('strong');s.textContent=x[0];const p=document.createElement('p');p.style.margin='4px 0 0';p.textContent=x[1];d.append(s,p);document.getElementById('crit').append(d)});
+const al=document.getElementById('avLink');if(/^https?:/.test(CONFIG.formAvaliacao))al.href=CONFIG.formAvaliacao;else al.style.display='none';
+document.getElementById('rod').textContent=CONFIG.rodape;
+
+function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else{if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}else c+=ch}}if(c!==''||r.length){r.push(c);rows.push(r)}return rows}
+const norm=s=>(s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+function toObjs(rows){const hd=rows[0].map(norm);const F=CONFIG.campos;const idx={};for(const k in F){const key=norm(F[k]);idx[k]=hd.findIndex(h=>h.startsWith(key))}
+ return rows.slice(1).map(r=>{const o={};for(const k in idx)o[k]=idx[k]>=0?(r[idx[k]]||'').trim():'';return o})}
+const okUrl=u=>/^https?:\/\//i.test(u||'');
+let DATA=[];
+function el(t,a,...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==='class')e.className=v;else if(v!=null&&v!==false)e.setAttribute(x,v)}k.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))});return e}
+function aprovado(o){return norm(o.autorizacao).startsWith('concordo')&&(!CONFIG.exigirAprovacao||norm(o.aprovado).startsWith('sim'))}
+function draw(){const q=norm(document.getElementById('q').value),a=document.getElementById('fa').value,t=document.getElementById('ft').value;
+ const g=document.getElementById('grid');g.textContent='';let n=0;
+ DATA.filter(aprovado).filter(o=>(!a||o.area===a)&&(!t||o.tipo===t)&&(!q||norm([o.titulo,o.descricao,o.autoria,o.turma].join(' ')).includes(q))).forEach(o=>{n++;
+  const c=el('article',{class:'card'});if(okUrl(o.imagem))c.append(el('img',{src:o.imagem,alt:'Imagem do projeto '+o.titulo,loading:'lazy'}));
+  const b=el('div',{class:'b'},el('h3',{},o.titulo),el('p',{style:'margin:0'},o.descricao),el('p',{class:'meta'},[o.autoria,o.turma].filter(Boolean).join(' · ')),
+   el('div',{},o.tipo?el('span',{class:'chip'},o.tipo):null,o.area?el('span',{class:'chip'},o.area):null,o.licenca&&o.licenca!=='—'?el('span',{class:'chip'},o.licenca):null,norm(o.ia).startsWith('sim')?el('span',{class:'chip ia'},'Uso de IA declarado'):null),
+   norm(o.ia).startsWith('sim')&&o.iadet?el('p',{class:'meta'},'Declaração de uso de IA: '+o.iadet):null);
+  if(okUrl(o.link))b.append(el('a',{class:'btn',href:o.link,target:'_blank',rel:'noopener noreferrer'},'Abrir o projeto'));c.append(b);g.append(c)});
+ document.getElementById('cnt').textContent=n+' projeto(s) exibido(s)';if(!n)g.append(el('p',{},'Nenhum projeto encontrado.'))}
+function fill(sel,key){const s=document.getElementById(sel);[...new Set(DATA.filter(aprovado).map(o=>o[key]).filter(Boolean))].sort().forEach(v=>s.append(el('option',{value:v},v)))}
+async function init(){
+ try{ if(CONFIG.csvUrl){const r=await fetch(CONFIG.csvUrl);if(!r.ok)throw new Error('http '+r.status);DATA=toObjs(parseCSV(await r.text()))}
+  else if(CONFIG.jsonUrl){const r=await fetch(CONFIG.jsonUrl);if(!r.ok)throw new Error('http '+r.status);DATA=await r.json()}
+  else DATA=toObjs(parseCSV(EXEMPLOS)) }
+ catch(e){document.getElementById('erro').textContent='Não foi possível carregar a planilha agora. Confira se ela está publicada na web (formato CSV) e se o link está correto no começo do arquivo. Mostrando os projetos de exemplo.';DATA=toObjs(parseCSV(EXEMPLOS))}
+ fill('fa','area');fill('ft','tipo');['q','fa','ft'].forEach(i=>document.getElementById(i).addEventListener('input',draw));draw()}
+init();
+
+</script></body></html>
