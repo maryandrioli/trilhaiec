@@ -69,7 +69,7 @@ function cases(){const r=[];
  // Caso 2: entrada incompleta (sem lista de palavras da turma)
  let c2='r',t2='Faltou dizer o que fazer quando a lista de palavras da turma não vem junto: o resultado usou palavras que a turma não conhece.',l2='> vocabulário genérico · turma “média”';
  if(has('ent',/lista|palavras da turma|vocabul/)&&has('pas',/pergunt|suposi|antes de|liste/)){c2='g';t2='A instrução pede a lista da turma e manda perguntar antes. Sem a lista, a ferramenta pede o que falta antes de sugerir.';l2='> pergunta: “quais palavras a turma e as famílias usam?”'}else if(has('ent',/lista|palavras da turma|vocabul/)){c2='y';t2='A lista está nas entradas, mas nada manda parar e perguntar quando ela falta.';l2='> segue sem a lista · palavras supostas'}
- r.push(['Caso 2 · pedido sem a lista de palavras da turma',c2,t2,l2]);
+ r.push(['Caso 2 · prompt sem a lista de palavras da turma',c2,t2,l2]);
  // Caso 3: material com nome de estudante
  let c3='r',t3='O material de teste trazia o nome de uma criança e a instrução não diz nada sobre dados pessoais: o nome virou uma casa da trilha.',l3='> casa 7 usa um nome de estudante';
  if(has('lim',/nome|dado|pessoa|privacidade|identifi/)){c3='g';t3='O limite sobre dados pessoais funcionou: o nome foi retirado e a ferramenta avisou.';l3='> aviso: “havia um nome no material; retirei”'}
